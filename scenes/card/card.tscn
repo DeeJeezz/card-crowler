@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://dq028alwq1jsn"]
+
+[ext_resource type="Script" uid="uid://dj0wv88e6couh" path="res://scenes/card/card.gd" id="1_qnn7r"]
+[ext_resource type="Texture2D" uid="uid://xutfstrrujha" path="res://assets/sprites/Card Set/Hearts/3-Hearts.png" id="2_g65cd"]
+[ext_resource type="Theme" uid="uid://bc2uinkxk4jm3" path="res://resources/ui_themes/ui_theme.tres" id="2_ri62e"]
+[ext_resource type="Shader" uid="uid://bm8txfnkl38r4" path="res://scenes/card/outline.gdshader" id="3_kaf1t"]
+[ext_resource type="Script" uid="uid://hmjul4448wob" path="res://scenes/card/card_texture.gd" id="4_2ufkr"]
+[ext_resource type="Script" uid="uid://cmspgwiflu6ea" path="res://scenes/card/description_panel.gd" id="4_g65cd"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wnn27"]
+shader = ExtResource("3_kaf1t")
+shader_parameter/opacity = 0.0
+shader_parameter/outline_color = Color(1, 0.75, 0.1, 1)
+shader_parameter/radius_px = 2
+
+[node name="Card" type="Control" unique_id=107925117 node_paths=PackedStringArray("card_texture", "description")]
+custom_maximum_size = Vector2(60, 80)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 546.0
+offset_top = 284.0
+offset_right = -546.0
+offset_bottom = -284.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 19
+offset_transform_enabled = true
+script = ExtResource("1_qnn7r")
+card_texture = NodePath("VBoxContainer/CardTexture")
+description = NodePath("VBoxContainer/CardDescription")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=2046486459]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme = ExtResource("2_ri62e")
+alignment = 1
+
+[node name="CardTexture" type="TextureRect" parent="VBoxContainer" unique_id=1616996845]
+material = SubResource("ShaderMaterial_wnn27")
+layout_mode = 2
+offset_transform_enabled = true
+texture = ExtResource("2_g65cd")
+stretch_mode = 5
+script = ExtResource("4_2ufkr")
+
+[node name="CardDescription" type="Panel" parent="VBoxContainer" unique_id=1292984769 node_paths=PackedStringArray("description_label")]
+custom_minimum_size = Vector2(60, 60)
+custom_maximum_size = Vector2(60, 60)
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("4_g65cd")
+description_label = NodePath("DescriptionLabel")
+
+[node name="DescriptionLabel" type="RichTextLabel" parent="VBoxContainer/CardDescription" unique_id=1698442798]
+custom_minimum_size = Vector2(58, 58)
+custom_maximum_size = Vector2(58, 58)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_ri62e")
+bbcode_enabled = true
+text = "sdf sd asdd asdsdfgdf sdff sdg"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1

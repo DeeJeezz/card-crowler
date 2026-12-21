@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://d26ck4o3vwjmj"]
+
+[ext_resource type="Script" uid="uid://cs5bat3fyje6o" path="res://scenes/table/table.gd" id="1_vd5qv"]
+[ext_resource type="Resource" uid="uid://dxv608j0mjjsh" path="res://resources/data/cards/clubs/3_clubs.tres" id="2_vd5qv"]
+[ext_resource type="Script" uid="uid://dvh7ynpvswtv1" path="res://scripts/resources/card_data.gd" id="3_8xt64"]
+[ext_resource type="Resource" uid="uid://c5eiax5tmkt4v" path="res://resources/data/cards/clubs/4_clubs.tres" id="3_tg5vf"]
+[ext_resource type="Resource" uid="uid://dp5wiik4xn5f5" path="res://resources/data/cards/clubs/5_clubs.tres" id="4_8xt64"]
+[ext_resource type="Resource" uid="uid://n4ntjyqqb6u1" path="res://resources/data/cards/clubs/2_clubs.tres" id="4_nfafe"]
+[ext_resource type="PackedScene" uid="uid://b5qrgakrl241w" path="res://scenes/deck/deck.tscn" id="6_vd5qv"]
+
+[node name="Table" type="Control" unique_id=210038013 node_paths=PackedStringArray("cards_container", "card_deck")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_vd5qv")
+cards_container = NodePath("CenterContainer/CardsContainer")
+card_deck = NodePath("Deck")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1090848000]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CardsContainer" type="HBoxContainer" parent="CenterContainer" unique_id=2076482247]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Deck" parent="." unique_id=1999573894 instance=ExtResource("6_vd5qv")]
+visible = false
+layout_mode = 1
+cards_data = Array[ExtResource("3_8xt64")]([ExtResource("4_nfafe"), ExtResource("3_tg5vf"), ExtResource("4_8xt64"), ExtResource("2_vd5qv")])

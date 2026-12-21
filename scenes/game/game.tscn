@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://c6spaolm42jmu"]
+
+[ext_resource type="Script" uid="uid://7tepo3nwqg3l" path="res://scripts/core/game_core.gd" id="1_kelw5"]
+[ext_resource type="PackedScene" uid="uid://d26ck4o3vwjmj" path="res://scenes/table/table.tscn" id="1_sul5r"]
+[ext_resource type="PackedScene" uid="uid://on2th2dk0n1o" path="res://scenes/hud/hud.tscn" id="2_7h61r"]
+[ext_resource type="PackedScene" uid="uid://q7dyp86ec4ji" path="res://scenes/player/player.tscn" id="3_0sr1o"]
+
+[node name="Game" type="Node" unique_id=2049072325]
+script = ExtResource("1_kelw5")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1306665116]
+
+[node name="Table" parent="UI" unique_id=210038013 instance=ExtResource("1_sul5r")]
+
+[node name="Hud" parent="UI" unique_id=1811959706 instance=ExtResource("2_7h61r")]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_bottom = 0.0
+grow_vertical = 0
+
+[node name="Player" parent="." unique_id=339443976 instance=ExtResource("3_0sr1o")]

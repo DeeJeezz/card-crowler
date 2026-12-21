@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://c5eiax5tmkt4v"]
+
+[ext_resource type="Script" uid="uid://dvh7ynpvswtv1" path="res://scripts/resources/card_data.gd" id="1_t364c"]
+[ext_resource type="Texture2D" uid="uid://dews2mi8rts6p" path="res://assets/sprites/Card Set/Clubs/4-Clubs.png" id="2_t364c"]
+
+[resource]
+script = ExtResource("1_t364c")
+value = 4
+texture = ExtResource("2_t364c")
+metadata/_custom_type_script = "uid://dvh7ynpvswtv1"

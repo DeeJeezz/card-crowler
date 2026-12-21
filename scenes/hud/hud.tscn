@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://on2th2dk0n1o"]
+
+[ext_resource type="Script" uid="uid://c4dc83mx2aq5f" path="res://scenes/hud/hud.gd" id="1_48c2t"]
+[ext_resource type="Script" uid="uid://bybspbm1k2c0j" path="res://scripts/components/smooth_progress_bar.gd" id="2_cgeww"]
+
+[node name="Hud" type="Control" unique_id=1811959706 node_paths=PackedStringArray("hp_progress_bar", "hp_label")]
+layout_mode = 3
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 104.0
+grow_horizontal = 2
+script = ExtResource("1_48c2t")
+hp_progress_bar = NodePath("Panel/HBoxContainer/HPProgressBar")
+hp_label = NodePath("Panel/HBoxContainer/HPProgressBar/HPLabel")
+
+[node name="Panel" type="Panel" parent="." unique_id=747866364]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -100.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Panel" unique_id=152374545]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+alignment = 1
+
+[node name="HPTextLabel" type="Label" parent="Panel/HBoxContainer" unique_id=1110125199]
+layout_mode = 2
+text = "HP:"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HPProgressBar" type="ProgressBar" parent="Panel/HBoxContainer" unique_id=674935826 node_paths=PackedStringArray("hp_label")]
+custom_minimum_size = Vector2(200, 25)
+layout_mode = 2
+step = 0.5
+value = 100.0
+show_percentage = false
+script = ExtResource("2_cgeww")
+hp_label = NodePath("HPLabel")
+metadata/_custom_type_script = "uid://bybspbm1k2c0j"
+
+[node name="HPLabel" type="Label" parent="Panel/HBoxContainer/HPProgressBar" unique_id=16533835]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_alignment = 1

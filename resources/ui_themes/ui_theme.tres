@@ -1,0 +1,7 @@
+[gd_resource type="Theme" format=3 uid="uid://bc2uinkxk4jm3"]
+
+[ext_resource type="FontFile" uid="uid://b5bl24khr1ye" path="res://assets/fonts/monogram.ttf" id="1_34ula"]
+
+[resource]
+default_font = ExtResource("1_34ula")
+default_font_size = 14

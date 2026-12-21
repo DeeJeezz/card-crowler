@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://q7dyp86ec4ji"]
+
+[ext_resource type="Script" uid="uid://d2yqwowyg2r1t" path="res://scenes/player/player.gd" id="1_8afob"]
+
+[node name="Player" type="Node" unique_id=1865256706]
+script = ExtResource("1_8afob")
+max_hp = 20

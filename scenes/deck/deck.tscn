@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://b5qrgakrl241w"]
+
+[ext_resource type="Script" uid="uid://cclmcql4cvslg" path="res://scenes/deck/deck.gd" id="1_uw8ea"]
+[ext_resource type="Script" uid="uid://dvh7ynpvswtv1" path="res://scripts/resources/card_data.gd" id="2_8fhsy"]
+[ext_resource type="Resource" uid="uid://n4ntjyqqb6u1" path="res://resources/data/cards/clubs/2_clubs.tres" id="3_guqa7"]
+[ext_resource type="Resource" uid="uid://0rvidjm48dsl" path="res://resources/data/cards/hearts/3_hearts.tres" id="4_0wnre"]
+[ext_resource type="Resource" uid="uid://b1q7h0ppmnf6a" path="res://resources/data/cards/hearts/2_hearts.tres" id="5_vio2e"]
+[ext_resource type="Resource" uid="uid://c5eiax5tmkt4v" path="res://resources/data/cards/clubs/4_clubs.tres" id="6_8fl2l"]
+[ext_resource type="Resource" uid="uid://dp5wiik4xn5f5" path="res://resources/data/cards/clubs/5_clubs.tres" id="7_erplf"]
+[ext_resource type="Resource" uid="uid://dxv608j0mjjsh" path="res://resources/data/cards/clubs/3_clubs.tres" id="8_bx8xh"]
+
+[node name="Deck" type="Control" unique_id=1999573894 node_paths=PackedStringArray("card_deck_container")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_uw8ea")
+card_deck_container = NodePath("ScrollContainer/CenterContainer/CardDeck")
+cards_data = Array[ExtResource("2_8fhsy")]([ExtResource("3_guqa7"), ExtResource("4_0wnre"), ExtResource("5_vio2e"), ExtResource("6_8fl2l"), ExtResource("7_erplf"), ExtResource("8_bx8xh")])
+
+[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=276524492]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="ScrollContainer" unique_id=689450729]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="CardDeck" type="GridContainer" parent="ScrollContainer/CenterContainer" unique_id=198925462]
+layout_mode = 2
+theme_override_constants/h_separation = 12
+columns = 13
