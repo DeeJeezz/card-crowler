@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://bgtjb7lwjqfiv"]
+
+[ext_resource type="Script" uid="uid://dvh7ynpvswtv1" path="res://scripts/resources/card_data.gd" id="1_5bp5h"]
+[ext_resource type="Texture2D" uid="uid://bngem6jguwvq3" path="res://assets/sprites/Card Set/Clubs/10-Clubs.png" id="2_dvrla"]
+
+[resource]
+script = ExtResource("1_5bp5h")
+value = 10
+texture = ExtResource("2_dvrla")
+title = "10 of [color=black]Clubs[/color]"
+description = "Deals [color=red]10 damage[/color] to [color=green]Player[/color]"
+metadata/_custom_type_script = "uid://dvh7ynpvswtv1"

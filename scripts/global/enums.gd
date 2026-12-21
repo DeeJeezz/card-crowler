@@ -18,10 +18,10 @@ enum CardValue {
 	EIGHT = 8,
 	NINE = 9,
 	TEN = 10,
-	JACK,
-	QUEEN,
-	KING,
-	ACE,
+	JACK = 11,
+	QUEEN = 12,
+	KING = 13,
+	ACE = 14,
 }
 
 const SUIT_CARD_TITLE_MAP: Dictionary[CardSuit, String] = {

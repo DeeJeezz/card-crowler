@@ -52,7 +52,7 @@ mouse_filter = 0
 texture = ExtResource("2_g65cd")
 stretch_mode = 5
 script = ExtResource("4_2ufkr")
-max_tilt = 5.0
+max_tilt = 0.0
 tilt_speed = 3.0
 
 [node name="CardDescription" type="Panel" parent="VBoxContainer" unique_id=1292984769 node_paths=PackedStringArray("description_label")]

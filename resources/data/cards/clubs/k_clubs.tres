@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://bs8eyip76uiq3"]
+
+[ext_resource type="Script" uid="uid://dvh7ynpvswtv1" path="res://scripts/resources/card_data.gd" id="1_3hdop"]
+[ext_resource type="Texture2D" uid="uid://bckdfnhda0pca" path="res://assets/sprites/Card Set/Clubs/K-Clubs.png" id="2_brdj2"]
+
+[resource]
+script = ExtResource("1_3hdop")
+value = 13
+texture = ExtResource("2_brdj2")
+title = "KING of [color=black]Clubs[/color]"
+description = "Deals [color=red]13 damage[/color] to [color=green]Player[/color]"
+metadata/_custom_type_script = "uid://dvh7ynpvswtv1"
