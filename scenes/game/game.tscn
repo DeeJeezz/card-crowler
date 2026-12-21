@@ -1,12 +1,21 @@
 [gd_scene format=3 uid="uid://c6spaolm42jmu"]
 
-[ext_resource type="Script" uid="uid://7tepo3nwqg3l" path="res://scripts/core/game_core.gd" id="1_kelw5"]
+[ext_resource type="Script" uid="uid://7tepo3nwqg3l" path="res://scripts/core/game.gd" id="1_kelw5"]
 [ext_resource type="PackedScene" uid="uid://d26ck4o3vwjmj" path="res://scenes/table/table.tscn" id="1_sul5r"]
+[ext_resource type="Script" uid="uid://dvh7ynpvswtv1" path="res://scripts/resources/card_data.gd" id="2_4j704"]
 [ext_resource type="PackedScene" uid="uid://on2th2dk0n1o" path="res://scenes/hud/hud.tscn" id="2_7h61r"]
-[ext_resource type="PackedScene" uid="uid://q7dyp86ec4ji" path="res://scenes/player/player.tscn" id="3_0sr1o"]
+[ext_resource type="Resource" uid="uid://dxv608j0mjjsh" path="res://resources/data/cards/clubs/3_clubs.tres" id="3_kp23o"]
+[ext_resource type="Resource" uid="uid://dp5wiik4xn5f5" path="res://resources/data/cards/clubs/5_clubs.tres" id="4_5jirj"]
+[ext_resource type="Script" uid="uid://d2yqwowyg2r1t" path="res://scripts/core/player.gd" id="5_5i0tg"]
+[ext_resource type="Script" uid="uid://bal8n51y5dg3b" path="res://scripts/core/round.gd" id="5_lfrn8"]
+[ext_resource type="Resource" uid="uid://c5eiax5tmkt4v" path="res://resources/data/cards/clubs/4_clubs.tres" id="5_vaxfo"]
+[ext_resource type="Resource" uid="uid://n4ntjyqqb6u1" path="res://resources/data/cards/clubs/2_clubs.tres" id="6_ftsea"]
 
-[node name="Game" type="Node" unique_id=2049072325]
+[node name="Game" type="Node" unique_id=2049072325 node_paths=PackedStringArray("round_controller")]
 script = ExtResource("1_kelw5")
+game_seed = 2
+cards_data = Array[ExtResource("2_4j704")]([ExtResource("3_kp23o"), ExtResource("4_5jirj"), ExtResource("5_vaxfo"), ExtResource("6_ftsea")])
+round_controller = NodePath("Round")
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=1306665116]
 
@@ -19,4 +28,11 @@ anchor_bottom = 1.0
 offset_bottom = 0.0
 grow_vertical = 0
 
-[node name="Player" parent="." unique_id=339443976 instance=ExtResource("3_0sr1o")]
+[node name="Round" type="Node" parent="." unique_id=1497823342 node_paths=PackedStringArray("table")]
+script = ExtResource("5_lfrn8")
+table = NodePath("../UI/Table")
+metadata/_custom_type_script = "uid://bal8n51y5dg3b"
+
+[node name="Player" type="Node" parent="." unique_id=462239954]
+script = ExtResource("5_5i0tg")
+metadata/_custom_type_script = "uid://d2yqwowyg2r1t"
