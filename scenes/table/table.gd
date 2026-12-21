@@ -12,7 +12,7 @@ class_name Table
 
 func _ready() -> void:
 	seed(game_seed)
-	_fill_table()
+	#_fill_table()
 
 
 func _fill_table() -> void:

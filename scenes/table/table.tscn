@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://d26ck4o3vwjmj"]
 
 [ext_resource type="Script" uid="uid://cs5bat3fyje6o" path="res://scenes/table/table.gd" id="1_vd5qv"]
+[ext_resource type="PackedScene" uid="uid://dq028alwq1jsn" path="res://scenes/card/card.tscn" id="2_8xt64"]
 [ext_resource type="Resource" uid="uid://dxv608j0mjjsh" path="res://resources/data/cards/clubs/3_clubs.tres" id="2_vd5qv"]
 [ext_resource type="Script" uid="uid://dvh7ynpvswtv1" path="res://scripts/resources/card_data.gd" id="3_8xt64"]
 [ext_resource type="Resource" uid="uid://c5eiax5tmkt4v" path="res://resources/data/cards/clubs/4_clubs.tres" id="3_tg5vf"]
@@ -31,6 +32,10 @@ grow_vertical = 2
 layout_mode = 2
 theme_override_constants/separation = 8
 alignment = 1
+
+[node name="Card" parent="CenterContainer/CardsContainer" unique_id=107925117 instance=ExtResource("2_8xt64")]
+layout_mode = 2
+card_data = ExtResource("2_vd5qv")
 
 [node name="Deck" parent="." unique_id=1999573894 instance=ExtResource("6_vd5qv")]
 visible = false

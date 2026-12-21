@@ -29,34 +29,24 @@ func _ready() -> void:
 #region Signals processing
 ## Connect all the signals to processors.
 func _connect_signals() -> void:
-	mouse_entered.connect(_on_mouse_entered)
-	mouse_exited.connect(_on_mouse_exited)
-	gui_input.connect(_on_gui_input)
+	card_texture.hovered.connect(_on_card_texture_hovered)
+	card_texture.unhovered.connect(_on_card_texture_unhovered)
+	card_texture.clicked.connect(_on_card_texture_clicked)
 
 
 ## Processing mouse button click.
-func _on_gui_input(event: InputEvent) -> void:
-	if event is InputEventMouseButton:
-		if event.is_pressed():
-			if event.button_index == MOUSE_BUTTON_LEFT:
-				_choose()
-				return
+func _on_card_texture_clicked() -> void:
+	_choose()
 
 
-## Procesing mouse_entered signal.
-func _on_mouse_entered() -> void:
-	if not _chosen:
-		card_texture.scale_up()
+### Procesing hover on card texture.
+func _on_card_texture_hovered() -> void:
 	description.show()
-	card_texture.show_outline()
 
 
-## Processing mouse_exited signal.
-func _on_mouse_exited() -> void:
-	card_texture.scale_down()
+### Processing unhover on card texture.
+func _on_card_texture_unhovered() -> void:
 	description.hide()
-	if not _chosen:
-		card_texture.hide_outline()
 #endregion
 
 
