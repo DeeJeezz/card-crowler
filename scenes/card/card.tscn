@@ -75,7 +75,9 @@ grow_vertical = 2
 mouse_filter = 2
 theme = ExtResource("2_ri62e")
 bbcode_enabled = true
-text = "sdf sd asdd asdsdfgdf sdff sdg"
+text = "[center][b]{title}[/b][/center]
+
+{description}"
 fit_content = true
 scroll_active = false
 horizontal_alignment = 1

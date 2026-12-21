@@ -7,4 +7,5 @@
 script = ExtResource("1_u85vx")
 value = 3
 texture = ExtResource("2_u85vx")
+description = "Deals [color=red]3 damage[/color] to [color=green]Player[/color]"
 metadata/_custom_type_script = "uid://dvh7ynpvswtv1"

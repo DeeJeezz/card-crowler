@@ -8,4 +8,5 @@ script = ExtResource("1_atg7w")
 value = 3
 suit = 2
 texture = ExtResource("2_kd7q8")
+description = "Heals [color=green]3 damage[/color] to [color=green]Player[/color]"
 metadata/_custom_type_script = "uid://dvh7ynpvswtv1"

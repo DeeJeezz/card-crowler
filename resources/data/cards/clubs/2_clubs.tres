@@ -6,5 +6,6 @@
 [resource]
 script = ExtResource("1_fon2u")
 texture = ExtResource("2_ap6xp")
+title = "2 of [color=black]Clubs[/color]"
 description = "Deals [color=red]2 damage[/color] to [color=green]Player[/color]"
 metadata/_custom_type_script = "uid://dvh7ynpvswtv1"

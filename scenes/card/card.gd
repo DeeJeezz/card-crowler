@@ -62,7 +62,7 @@ func _choose() -> void:
 func _setup_card_from_data() -> void:
 	if card_data:
 		card_texture.set_card_texture(card_data.texture)
-		description.set_description(card_data.description)
+		description.set_description(card_data.title, card_data.description)
 
 
 ## Slides the card down.

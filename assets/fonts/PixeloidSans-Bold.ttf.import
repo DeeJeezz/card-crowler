@@ -2,13 +2,13 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://b5bl24khr1ye"
-path="res://.godot/imported/monogram.ttf-c95719ff5218ca8efa10f8f40fd456da.fontdata"
+uid="uid://booqdiyb0cjb2"
+path="res://.godot/imported/PixeloidSans-Bold.ttf-e4d266c92ee49092dc3bafa99c93eb77.fontdata"
 
 [deps]
 
-source_file="res://assets/fonts/monogram.ttf"
-dest_files=["res://.godot/imported/monogram.ttf-c95719ff5218ca8efa10f8f40fd456da.fontdata"]
+source_file="res://assets/fonts/PixeloidSans-Bold.ttf"
+dest_files=["res://.godot/imported/PixeloidSans-Bold.ttf-e4d266c92ee49092dc3bafa99c93eb77.fontdata"]
 
 [params]
 

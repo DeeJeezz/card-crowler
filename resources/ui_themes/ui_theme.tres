@@ -1,7 +1,13 @@
 [gd_resource type="Theme" format=3 uid="uid://bc2uinkxk4jm3"]
 
-[ext_resource type="FontFile" uid="uid://b5bl24khr1ye" path="res://assets/fonts/monogram.ttf" id="1_34ula"]
+[ext_resource type="FontFile" uid="uid://booqdiyb0cjb2" path="res://assets/fonts/PixeloidSans-Bold.ttf" id="1_dycjp"]
+[ext_resource type="FontFile" uid="uid://dsjdr7gixf4hh" path="res://assets/fonts/PixeloidMono.ttf" id="2_evtqo"]
 
 [resource]
-default_font = ExtResource("1_34ula")
-default_font_size = 14
+default_font = ExtResource("2_evtqo")
+default_font_size = 12
+RichTextLabel/font_sizes/bold_font_size = 12
+RichTextLabel/font_sizes/mono_font_size = 10
+RichTextLabel/font_sizes/normal_font_size = 8
+RichTextLabel/fonts/bold_font = ExtResource("1_dycjp")
+RichTextLabel/fonts/mono_font = ExtResource("2_evtqo")

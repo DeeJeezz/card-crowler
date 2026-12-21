@@ -39,6 +39,7 @@ vertical_alignment = 1
 [node name="HPProgressBar" type="ProgressBar" parent="Panel/HBoxContainer" unique_id=674935826 node_paths=PackedStringArray("hp_label")]
 custom_minimum_size = Vector2(200, 25)
 layout_mode = 2
+size_flags_vertical = 4
 step = 0.5
 value = 100.0
 show_percentage = false
