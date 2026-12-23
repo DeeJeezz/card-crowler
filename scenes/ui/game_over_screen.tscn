@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://ckxkqpby32oxi"]
+
+[ext_resource type="Script" uid="uid://m43kbs6v6u1d" path="res://scenes/ui/game_over_screen.gd" id="1_sopbp"]
+[ext_resource type="Theme" uid="uid://bc2uinkxk4jm3" path="res://resources/ui_themes/ui_theme.tres" id="2_bllgf"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pcrhw"]
+bg_color = Color(0.15127608, 0.15127608, 0.15127605, 1)
+
+[node name="GameOverScreen" type="Control" unique_id=1059968832 node_paths=PackedStringArray("restart_button", "quit_button")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_sopbp")
+restart_button = NodePath("Panel/CenterContainer/VBoxContainer/VBoxContainer/RestartButton")
+quit_button = NodePath("Panel/CenterContainer/VBoxContainer/VBoxContainer/QuitButton")
+
+[node name="Panel" type="Panel" parent="." unique_id=763329106]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_pcrhw")
+
+[node name="CenterContainer" type="CenterContainer" parent="Panel" unique_id=1179615685]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/CenterContainer" unique_id=899001547]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/CenterContainer/VBoxContainer" unique_id=899734551]
+layout_mode = 2
+theme = ExtResource("2_bllgf")
+theme_override_font_sizes/font_size = 56
+text = "Game over"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/CenterContainer/VBoxContainer" unique_id=1234105257]
+custom_maximum_size = Vector2(100, -1)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="RestartButton" type="Button" parent="Panel/CenterContainer/VBoxContainer/VBoxContainer" unique_id=778166295]
+layout_mode = 2
+text = "Restart"
+
+[node name="QuitButton" type="Button" parent="Panel/CenterContainer/VBoxContainer/VBoxContainer" unique_id=1970811975]
+layout_mode = 2
+text = "Quit"

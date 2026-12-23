@@ -43,16 +43,18 @@
 [ext_resource type="Resource" uid="uid://cwb3l004gahrq" path="res://resources/data/cards/spades/8_spades.tres" id="48_5ei0k"]
 [ext_resource type="PackedScene" uid="uid://on2th2dk0n1o" path="res://scenes/hud/hud.tscn" id="48_35t1a"]
 [ext_resource type="Resource" uid="uid://cdh1v5urhxskb" path="res://resources/data/cards/spades/9_spades.tres" id="49_wdcii"]
+[ext_resource type="PackedScene" uid="uid://ckxkqpby32oxi" path="res://scenes/ui/game_over_screen.tscn" id="49_ye7x0"]
 [ext_resource type="Resource" uid="uid://u4wgfdeqx0ok" path="res://resources/data/cards/spades/10_spades.tres" id="50_dr31o"]
 [ext_resource type="Resource" uid="uid://vq13q26v1e4h" path="res://resources/data/cards/spades/J_spades.tres" id="51_md0bp"]
 [ext_resource type="Resource" uid="uid://cwsxjq8ffahi3" path="res://resources/data/cards/spades/Q_spades.tres" id="52_3mho2"]
 [ext_resource type="Resource" uid="uid://dgelc5u54d8yu" path="res://resources/data/cards/spades/K_spades.tres" id="53_gu4yt"]
 [ext_resource type="Resource" uid="uid://yvi4aut0xgi6" path="res://resources/data/cards/spades/A_spades.tres" id="54_f0jwi"]
 
-[node name="Game" type="Node" unique_id=2049072325 node_paths=PackedStringArray("table", "hud")]
+[node name="Game" type="Node" unique_id=2049072325 node_paths=PackedStringArray("table", "hud", "game_over_screen")]
 script = ExtResource("1_kelw5")
 table = NodePath("UI/Table")
 hud = NodePath("UI/Hud")
+game_over_screen = NodePath("UI/GameOverScreen")
 card_definitions = Array[ExtResource("2_4j704")]([ExtResource("3_jiu3o"), ExtResource("4_vbi6r"), ExtResource("5_twah4"), ExtResource("6_qn4tv"), ExtResource("7_e3lpd"), ExtResource("8_au6n5"), ExtResource("9_tcm0m"), ExtResource("10_yy23q"), ExtResource("11_0bk81"), ExtResource("12_q8d8h"), ExtResource("13_6o42e"), ExtResource("14_rnb85"), ExtResource("15_7dxef"), ExtResource("16_1s0gc"), ExtResource("17_84b8o"), ExtResource("18_g2bdr"), ExtResource("19_864w3"), ExtResource("20_5dkr6"), ExtResource("21_bjk8q"), ExtResource("22_bf22m"), ExtResource("23_tcv87"), ExtResource("24_3f8qr"), ExtResource("29_472nx"), ExtResource("30_84k7a"), ExtResource("31_shuhp"), ExtResource("32_ev1tq"), ExtResource("33_17607"), ExtResource("34_al1mh"), ExtResource("35_qtnwx"), ExtResource("36_nnbq1"), ExtResource("37_adpcj"), ExtResource("42_xj5di"), ExtResource("43_7s1vt"), ExtResource("44_mhl8n"), ExtResource("45_5xmm2"), ExtResource("46_aggdw"), ExtResource("47_7128n"), ExtResource("48_5ei0k"), ExtResource("49_wdcii"), ExtResource("50_dr31o"), ExtResource("51_md0bp"), ExtResource("52_3mho2"), ExtResource("53_gu4yt"), ExtResource("54_f0jwi")])
 game_seed = 1
 
@@ -66,3 +68,6 @@ anchor_top = 1.0
 anchor_bottom = 1.0
 offset_bottom = 0.0
 grow_vertical = 0
+
+[node name="GameOverScreen" parent="UI" unique_id=1059968832 instance=ExtResource("49_ye7x0")]
+visible = false

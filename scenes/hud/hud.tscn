@@ -3,15 +3,15 @@
 [ext_resource type="Script" uid="uid://c4dc83mx2aq5f" path="res://scenes/hud/hud.gd" id="1_48c2t"]
 [ext_resource type="Script" uid="uid://bybspbm1k2c0j" path="res://scripts/components/smooth_progress_bar.gd" id="2_cgeww"]
 
-[node name="Hud" type="Control" unique_id=1811959706 node_paths=PackedStringArray("hp_progress_bar", "hp_label", "show_deck_button", "flee_button")]
+[node name="Hud" type="Control" unique_id=1811959706 node_paths=PackedStringArray("hp_progress_bar", "remaining_cards_label", "show_deck_button", "flee_button")]
 layout_mode = 3
 anchors_preset = 10
 anchor_right = 1.0
 offset_bottom = 104.0
 grow_horizontal = 2
 script = ExtResource("1_48c2t")
-hp_progress_bar = NodePath("Panel/HBoxContainer/HPProgressBar")
-hp_label = NodePath("Panel/HBoxContainer/HPProgressBar/HPLabel")
+hp_progress_bar = NodePath("Panel/VBoxContainer/HBoxContainer/HPProgressBar")
+remaining_cards_label = NodePath("Panel/VBoxContainer/HBoxContainer2/RemainingCardsLabel")
 show_deck_button = NodePath("Panel/ShowDeckButton")
 flee_button = NodePath("Panel/FleeButton")
 
@@ -25,38 +25,6 @@ anchor_bottom = 1.0
 offset_top = -100.0
 grow_horizontal = 2
 grow_vertical = 0
-
-[node name="HBoxContainer" type="HBoxContainer" parent="Panel" unique_id=152374545]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-alignment = 1
-
-[node name="HPTextLabel" type="Label" parent="Panel/HBoxContainer" unique_id=1110125199]
-layout_mode = 2
-text = "HP:"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="HPProgressBar" type="ProgressBar" parent="Panel/HBoxContainer" unique_id=674935826 node_paths=PackedStringArray("hp_label")]
-custom_minimum_size = Vector2(200, 25)
-layout_mode = 2
-size_flags_vertical = 4
-step = 0.5
-value = 100.0
-show_percentage = false
-script = ExtResource("2_cgeww")
-hp_label = NodePath("HPLabel")
-metadata/_custom_type_script = "uid://bybspbm1k2c0j"
-
-[node name="HPLabel" type="Label" parent="Panel/HBoxContainer/HPProgressBar" unique_id=16533835]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-horizontal_alignment = 1
 
 [node name="ShowDeckButton" type="Button" parent="Panel" unique_id=806061970]
 layout_mode = 1
@@ -80,3 +48,50 @@ offset_left = -8.0
 offset_bottom = 8.0
 grow_horizontal = 0
 text = "Flee"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel" unique_id=905173221]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Panel/VBoxContainer" unique_id=152374545]
+layout_mode = 2
+alignment = 1
+
+[node name="HPTextLabel" type="Label" parent="Panel/VBoxContainer/HBoxContainer" unique_id=1110125199]
+layout_mode = 2
+text = "HP:"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HPProgressBar" type="ProgressBar" parent="Panel/VBoxContainer/HBoxContainer" unique_id=674935826 node_paths=PackedStringArray("hp_label")]
+custom_minimum_size = Vector2(200, 25)
+layout_mode = 2
+size_flags_vertical = 4
+step = 0.5
+value = 100.0
+show_percentage = false
+script = ExtResource("2_cgeww")
+hp_label = NodePath("HPLabel")
+metadata/_custom_type_script = "uid://bybspbm1k2c0j"
+
+[node name="HPLabel" type="Label" parent="Panel/VBoxContainer/HBoxContainer/HPProgressBar" unique_id=16533835]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_alignment = 1
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="Panel/VBoxContainer" unique_id=40137460]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/VBoxContainer/HBoxContainer2" unique_id=1033669543]
+layout_mode = 2
+text = "Cards in deck:"
+
+[node name="RemainingCardsLabel" type="Label" parent="Panel/VBoxContainer/HBoxContainer2" unique_id=2137676283]
+layout_mode = 2
+text = "48/52"

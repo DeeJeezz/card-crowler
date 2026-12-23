@@ -3,7 +3,10 @@ class_name Game
 
 @export_category("View")
 @export var table: Table
+
+@export_category("UI")
 @export var hud: HUD
+@export var game_over_screen: GameOverScreen
 
 @export_category("Settings")
 @export var card_definitions: Array[Card]
@@ -16,12 +19,17 @@ func _ready() -> void:
 	_connect_signals()
 
 	game_session.start_run(card_definitions, game_seed)
+	hud.set_max_hp(Constants.MAX_HP)
 
 
 func _connect_signals() -> void:
+	# Gameplay signals.
 	game_session.state_changed.connect(_on_state_changed)
 
+	# UI buttons signals.
 	hud.flee_button.pressed.connect(_on_flee_button_pressed)
+	game_over_screen.restart_button.pressed.connect(_restart_game)
+	game_over_screen.quit_button.pressed.connect(_quit_game)
 
 
 ## Remove all the cards from the table.
@@ -38,6 +46,29 @@ func _render(current_state: RunState) -> void:
 		card.play_requested.connect(_on_card_play_requested)
 
 
+## Refreshes UI from current game state. Updates HP, flee button disabled state, etc.
+func _refresh_ui(current_state: RunState) -> void:
+	# Disabling flee button if player fled previous room.
+	hud.flee_button.disabled = not game_session.can_flee()
+	hud.set_hp(current_state.hp)
+	hud.set_remaining_cards_label(game_session.deck.remaining_count(), card_definitions.size())
+
+
+## Called when the game is over.
+func _game_over() -> void:
+	game_over_screen.fade_in()
+
+
+## Restarts the game.
+func _restart_game() -> void:
+	get_tree().reload_current_scene()
+
+
+## Quit game.
+func _quit_game() -> void:
+	get_tree().quit()
+
+
 #region Signal processing
 ## When player clicked a card.
 func _on_card_play_requested(card: Card) -> void:
@@ -45,11 +76,16 @@ func _on_card_play_requested(card: Card) -> void:
 	game_session.try_play_card(card)
 
 
-## When state changed, e.g. new room cards need to be drawn.
+## When state changed, e.g. rerenders room, refreshes UI, checks if player alive.
 func _on_state_changed() -> void:
-	_render(game_session.get_state())
-	# Disabling flee button if player fled previous room.
-	hud.flee_button.disabled = not game_session.can_flee()
+	var current_state: RunState = game_session.get_state()
+	_refresh_ui(current_state)
+	if game_session.player_is_dead():
+		await hud.hp_progress_bar.value_reached_target
+		_game_over()
+		return
+
+	_render(current_state)
 
 
 ## When player tries to flee the room.
