@@ -20,7 +20,6 @@ signal play_requested(played_card: Card)
 
 func _ready() -> void:
 	description.hide()
-	_connect_signals()
 
 
 #region Signals processing
@@ -33,7 +32,6 @@ func _connect_signals() -> void:
 
 ## Processing click on card texture.
 func _on_card_texture_clicked() -> void:
-	# TODO: Add check for double click on card.
 	play_requested.emit(card)
 
 
@@ -49,7 +47,9 @@ func _on_card_texture_unhovered() -> void:
 
 
 ## Set card's properties from resource file.
-func setup_card_from_data(new_card: Card) -> void:
+func setup_card_from_data(new_card: Card, need_to_show_description: bool = true) -> void:
 	card = new_card
 	card_texture.set_card_texture(card.texture)
-	description.set_description(card.title, card.description)
+	if need_to_show_description:
+		description.set_description(card.title, card.description)
+		_connect_signals()

@@ -20,6 +20,8 @@ func _ready() -> void:
 
 	hud.set_max_hp(Constants.MAX_HP)
 
+	if game_seed == -1:
+		game_seed = randi()
 	game_session.start_run(card_definitions, game_seed)
 
 
