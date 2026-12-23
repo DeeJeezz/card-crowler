@@ -8,21 +8,6 @@ var _state: RunState
 signal state_changed
 
 
-## Draws next room cards.
-func open_next_room() -> void:
-	# Reset state for new room.
-	_state.healed_current_room = false
-
-	for i in range(Constants.TABLE_SIZE - _state.room_cards.size()):
-		var card: Card = deck.draw()
-
-		if card == null:
-			break
-
-		_state.room_cards.append(card)
-	state_changed.emit()
-
-
 ## Called when player should receive damage.
 func _player_receive_damage(damage: int) -> void:
 	_state.hp = max(_state.hp - damage, 0)
@@ -56,6 +41,23 @@ func start_run(cards: Array[Card], game_seed: int) -> void:
 	open_next_room()
 
 
+## Draws next room cards.
+func open_next_room() -> void:
+	# TODO: Add restoring of flee ability after next room.
+
+	# Reset state for new room.
+	_state.healed_current_room = false
+
+	for i in range(Constants.TABLE_SIZE - _state.room_cards.size()):
+		var card: Card = deck.draw()
+
+		if card == null:
+			break
+
+		_state.room_cards.append(card)
+	state_changed.emit()
+
+
 ## Checks if player can flee this room.
 func can_flee() -> bool:
 	return not _state.fled_previous_room
@@ -74,6 +76,7 @@ func try_flee() -> bool:
 
 	# Return current room cards at the bottom of the deck.
 	deck.put_on_bottom(_state.room_cards)
+	_state.room_cards.clear()
 	# Mark that player fled room in state.
 	_state.fled_previous_room = true
 	# Draw next room cards.
