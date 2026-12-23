@@ -9,8 +9,10 @@ signal state_changed
 
 
 ## Draws next room cards.
-func _open_next_room() -> void:
+func open_next_room() -> void:
+	# Reset state for new room.
 	_state.room_cards.clear()
+	_state.healed_current_room = false
 
 	for i in range(4):
 		var card: Card = deck.draw()
@@ -25,7 +27,18 @@ func _open_next_room() -> void:
 ## Called when player should receive damage.
 func _player_receive_damage(damage: int) -> void:
 	_state.hp = max(_state.hp - damage, 0)
-	state_changed.emit()
+
+
+## Called when player should receive healing.
+func _player_receive_heal(heal: int) -> void:
+	if can_heal():
+		_state.hp = min(_state.hp + heal, Constants.MAX_HP)
+		_state.healed_current_room = true
+
+
+## Called when player should receive a weapon.
+func _player_receive_weapon(card: Card) -> void:
+	_state.weapon = card
 
 
 ## Returns current state of the run.
@@ -41,12 +54,17 @@ func start_run(cards: Array[Card], game_seed: int) -> void:
 	_state = RunState.new()
 	_state.hp = 20
 
-	_open_next_room()
+	open_next_room()
 
 
 ## Checks if player can flee this room.
 func can_flee() -> bool:
 	return not _state.fled_previous_room
+
+
+## Checks if player can heal in this room.
+func can_heal() -> bool:
+	return not _state.healed_current_room
 
 
 ## Tries to flee current room. If player can flee - flees current room to another room.
@@ -60,7 +78,7 @@ func try_flee() -> bool:
 	# Mark that player fled room in state.
 	_state.fled_previous_room = true
 	# Draw next room cards.
-	_open_next_room()
+	open_next_room()
 	# Requests render for new room.
 	state_changed.emit()
 
@@ -69,17 +87,22 @@ func try_flee() -> bool:
 
 ## Tries to play chosen [param card].
 func try_play_card(card: Card) -> void:
+	_state.room_cards.erase(card)
 	match card.suit:
+		# Monsters.
 		Enums.CardSuit.CLUBS, Enums.CardSuit.SPADES:
 			print_debug("Player tried to play monsters card")
 			_player_receive_damage(card.rank)
-			return
+		# Weapons.
 		Enums.CardSuit.DIAMONDS:
 			print_debug("Player tried to grab a weapon")
-			return
+			_player_receive_weapon(card)
+		# Health potions.
 		Enums.CardSuit.HEARTS:
 			print_debug("Player tried to grab a potion")
-			return
+			_player_receive_heal(card.rank)
+
+	state_changed.emit()
 
 
 func player_is_dead() -> bool:

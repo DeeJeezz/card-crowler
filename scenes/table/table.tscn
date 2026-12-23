@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://d26ck4o3vwjmj"]
 
 [ext_resource type="Script" uid="uid://cs5bat3fyje6o" path="res://scenes/table/table.gd" id="1_vd5qv"]
+[ext_resource type="PackedScene" uid="uid://dq028alwq1jsn" path="res://scenes/card_view/card_view.tscn" id="2_ov72x"]
 
-[node name="Table" type="Control" unique_id=210038013 node_paths=PackedStringArray("cards_container")]
+[node name="Table" type="Control" unique_id=210038013 node_paths=PackedStringArray("cards_container", "weapon_holder")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -10,17 +11,38 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_vd5qv")
-cards_container = NodePath("CenterContainer/CardsContainer")
+cards_container = NodePath("VBoxContainer/MarginContainer/CardsContainer")
+weapon_holder = NodePath("VBoxContainer/WeaponHolder")
 
-[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1090848000]
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=493552244]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/separation = 55
 
-[node name="CardsContainer" type="HBoxContainer" parent="CenterContainer" unique_id=2076482247]
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer" unique_id=779005335]
+layout_mode = 2
+theme_override_constants/margin_top = 75
+
+[node name="CardsContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer" unique_id=2076482247]
 layout_mode = 2
 theme_override_constants/separation = 8
 alignment = 1
+
+[node name="CardView" parent="VBoxContainer/MarginContainer/CardsContainer" unique_id=107925117 instance=ExtResource("2_ov72x")]
+layout_mode = 2
+
+[node name="CardView2" parent="VBoxContainer/MarginContainer/CardsContainer" unique_id=922104595 instance=ExtResource("2_ov72x")]
+layout_mode = 2
+
+[node name="CardView3" parent="VBoxContainer/MarginContainer/CardsContainer" unique_id=776449475 instance=ExtResource("2_ov72x")]
+layout_mode = 2
+
+[node name="CardView4" parent="VBoxContainer/MarginContainer/CardsContainer" unique_id=1632696223 instance=ExtResource("2_ov72x")]
+layout_mode = 2
+
+[node name="WeaponHolder" type="Control" parent="VBoxContainer" unique_id=757369998]
+layout_mode = 2

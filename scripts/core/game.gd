@@ -18,8 +18,9 @@ var game_session: GameSession = GameSession.new()
 func _ready() -> void:
 	_connect_signals()
 
-	game_session.start_run(card_definitions, game_seed)
 	hud.set_max_hp(Constants.MAX_HP)
+
+	game_session.start_run(card_definitions, game_seed)
 
 
 func _connect_signals() -> void:
@@ -44,6 +45,9 @@ func _render(current_state: RunState) -> void:
 	for room_card: Card in current_state.room_cards:
 		var card: CardView = table.add_card_to_table(room_card)
 		card.play_requested.connect(_on_card_play_requested)
+
+	if current_state.weapon:
+		table.add_weapon(current_state.weapon)
 
 
 ## Refreshes UI from current game state. Updates HP, flee button disabled state, etc.
@@ -83,6 +87,10 @@ func _on_state_changed() -> void:
 	if game_session.player_is_dead():
 		await hud.hp_progress_bar.value_reached_target
 		_game_over()
+		return
+
+	if current_state.room_cards.size() <= 0:
+		game_session.open_next_room()
 		return
 
 	_render(current_state)
