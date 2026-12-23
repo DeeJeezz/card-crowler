@@ -1,12 +1,11 @@
-[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://cwhi43wsrrmpe"]
+[gd_resource type="Resource" script_class="Card" format=3 uid="uid://cwhi43wsrrmpe"]
 
-[ext_resource type="Script" uid="uid://dvh7ynpvswtv1" path="res://scripts/resources/card_data.gd" id="1_rv86x"]
-[ext_resource type="Texture2D" uid="uid://cm20kntxijg6u" path="res://assets/sprites/Card Set/Clubs/A-Clubs.png" id="2_jn031"]
+[ext_resource type="Script" uid="uid://dvh7ynpvswtv1" path="res://scripts/resources/card.gd" id="1_mwe75"]
+[ext_resource type="Texture2D" uid="uid://cm20kntxijg6u" path="res://assets/sprites/card_set/clubs/A-Clubs.png" id="2_67q1q"]
 
 [resource]
-script = ExtResource("1_rv86x")
-value = 14
-texture = ExtResource("2_jn031")
+script = ExtResource("1_mwe75")
+rank = 14
+texture = ExtResource("2_67q1q")
 title = "ACE of [color=black]Clubs[/color]"
 description = "Deals [color=red]14 damage[/color] to [color=green]Player[/color]"
-metadata/_custom_type_script = "uid://dvh7ynpvswtv1"

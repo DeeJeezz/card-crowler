@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Card" format=3 uid="uid://c5enl3wpbbmx3"]
+
+[ext_resource type="Script" uid="uid://dvh7ynpvswtv1" path="res://scripts/resources/card.gd" id="1_jlesa"]
+[ext_resource type="Texture2D" uid="uid://dgovyow6wsm5e" path="res://assets/sprites/card_set/diamonds/7-Diamonds.png" id="2_rbb8r"]
+
+[resource]
+script = ExtResource("1_jlesa")
+rank = 7
+suit = 1
+texture = ExtResource("2_rbb8r")
+title = "7 of [color=red]Diamonds[/color]"
+description = "Heals [color=green]7 HP[/color] to [color=green]Player[/color]"

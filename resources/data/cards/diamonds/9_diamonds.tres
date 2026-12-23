@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Card" format=3 uid="uid://ecmqpe24ddme"]
+
+[ext_resource type="Script" uid="uid://dvh7ynpvswtv1" path="res://scripts/resources/card.gd" id="1_axsxx"]
+[ext_resource type="Texture2D" uid="uid://d1gtcercyj2os" path="res://assets/sprites/card_set/diamonds/9-Diamonds.png" id="2_uo2mo"]
+
+[resource]
+script = ExtResource("1_axsxx")
+rank = 9
+suit = 1
+texture = ExtResource("2_uo2mo")
+title = "9 of [color=red]Diamonds[/color]"
+description = "Heals [color=green]9 HP[/color] to [color=green]Player[/color]"

@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://c4dc83mx2aq5f" path="res://scenes/hud/hud.gd" id="1_48c2t"]
 [ext_resource type="Script" uid="uid://bybspbm1k2c0j" path="res://scripts/components/smooth_progress_bar.gd" id="2_cgeww"]
 
-[node name="Hud" type="Control" unique_id=1811959706 node_paths=PackedStringArray("hp_progress_bar", "hp_label")]
+[node name="Hud" type="Control" unique_id=1811959706 node_paths=PackedStringArray("hp_progress_bar", "hp_label", "show_deck_button", "flee_button")]
 layout_mode = 3
 anchors_preset = 10
 anchor_right = 1.0
@@ -12,6 +12,8 @@ grow_horizontal = 2
 script = ExtResource("1_48c2t")
 hp_progress_bar = NodePath("Panel/HBoxContainer/HPProgressBar")
 hp_label = NodePath("Panel/HBoxContainer/HPProgressBar/HPLabel")
+show_deck_button = NodePath("Panel/ShowDeckButton")
+flee_button = NodePath("Panel/FleeButton")
 
 [node name="Panel" type="Panel" parent="." unique_id=747866364]
 custom_minimum_size = Vector2(0, 100)
@@ -55,3 +57,26 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 horizontal_alignment = 1
+
+[node name="ShowDeckButton" type="Button" parent="Panel" unique_id=806061970]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -8.0
+offset_top = -8.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "Deck"
+
+[node name="FleeButton" type="Button" parent="Panel" unique_id=461774354]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -8.0
+offset_bottom = 8.0
+grow_horizontal = 0
+text = "Flee"

@@ -1,10 +1,11 @@
-[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://cq66xhlwo6wal"]
+[gd_resource type="Resource" script_class="Card" format=3 uid="uid://cbwv5qjqd0ofs"]
 
-[ext_resource type="Script" uid="uid://dvh7ynpvswtv1" path="res://scripts/resources/card_data.gd" id="1_1bixd"]
-[ext_resource type="Texture2D" uid="uid://byncqtrbk8g1d" path="res://assets/sprites/Card Set/Clubs/6-Clubs.png" id="2_5h6qu"]
+[ext_resource type="Script" uid="uid://dvh7ynpvswtv1" path="res://scripts/resources/card.gd" id="1_5h6qu"]
+[ext_resource type="Texture2D" uid="uid://byncqtrbk8g1d" path="res://assets/sprites/card_set/clubs/6-Clubs.png" id="2_5h6qu"]
 
 [resource]
-script = ExtResource("1_1bixd")
-value = 6
+script = ExtResource("1_5h6qu")
+rank = 6
 texture = ExtResource("2_5h6qu")
-metadata/_custom_type_script = "uid://dvh7ynpvswtv1"
+title = "6 of [color=black]Clubs[/color]"
+description = "Deals [color=red]6 damage[/color] to [color=green]Player[/color]"

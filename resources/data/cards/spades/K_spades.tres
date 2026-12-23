@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Card" format=3 uid="uid://dgelc5u54d8yu"]
+
+[ext_resource type="Script" uid="uid://dvh7ynpvswtv1" path="res://scripts/resources/card.gd" id="1_i6h7h"]
+[ext_resource type="Texture2D" uid="uid://dxmew43kg0vhf" path="res://assets/sprites/card_set/spades/K-Spades.png" id="2_rpkew"]
+
+[resource]
+script = ExtResource("1_i6h7h")
+rank = 13
+suit = 3
+texture = ExtResource("2_rpkew")
+title = "KING of [color=black]Spades[/color]"
+description = "Deals [color=red]13 damage[/color] to [color=green]Player[/color]"

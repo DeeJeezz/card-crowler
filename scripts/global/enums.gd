@@ -8,7 +8,7 @@ enum CardSuit {
 	SPADES,
 }
 
-enum CardValue {
+enum CardRank {
 	TWO = 2,
 	THREE = 3,
 	FOUR = 4,
@@ -25,15 +25,15 @@ enum CardValue {
 }
 
 const SUIT_CARD_TITLE_MAP: Dictionary[CardSuit, String] = {
-	CardSuit.CLUBS: "{value} of [color=black]Clubs[/color]",
-	CardSuit.SPADES: "{value} of [color=black]Spades[/color]",
-	CardSuit.HEARTS: "{value} of [color=red]Hearts[/color]",
-	CardSuit.DIAMONDS: "{value} of [color=red]Diamonds[/color]",
+	CardSuit.CLUBS: "{rank} of [color=black]Clubs[/color]",
+	CardSuit.SPADES: "{rank} of [color=black]Spades[/color]",
+	CardSuit.HEARTS: "{rank} of [color=red]Hearts[/color]",
+	CardSuit.DIAMONDS: "{rank} of [color=red]Diamonds[/color]",
 }
 
 const SUIT_CARD_DESCRIPTION_MAP: Dictionary[CardSuit, String] = {
-	CardSuit.CLUBS: "Deals [color=red]{value} damage[/color] to [color=green]Player[/color]",
-	CardSuit.SPADES: "Deals [color=red]{value} damage[/color] to [color=green]Player[/color]",
-	CardSuit.HEARTS: "Heals [color=green]{value} HP[/color] to [color=green]Player[/color]",
-	CardSuit.DIAMONDS: "Heals [color=green]{value} HP[/color] to [color=green]Player[/color]",
+	CardSuit.CLUBS: "Deals [color=red]{rank} damage[/color] to [color=green]Player[/color]",
+	CardSuit.SPADES: "Deals [color=red]{rank} damage[/color] to [color=green]Player[/color]",
+	CardSuit.HEARTS: "Heals [color=green]{rank} HP[/color] to [color=green]Player[/color]",
+	CardSuit.DIAMONDS: "Heals [color=green]{rank} HP[/color] to [color=green]Player[/color]",
 }

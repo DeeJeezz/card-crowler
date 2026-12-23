@@ -1,12 +1,11 @@
-[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://2pi6luyya756"]
+[gd_resource type="Resource" script_class="Card" format=3 uid="uid://bhahh5gsvn27y"]
 
-[ext_resource type="Script" uid="uid://dvh7ynpvswtv1" path="res://scripts/resources/card_data.gd" id="1_k7gps"]
-[ext_resource type="Texture2D" uid="uid://cu8gwon6ivfk0" path="res://assets/sprites/Card Set/Clubs/9-Clubs.png" id="2_smh66"]
+[ext_resource type="Script" uid="uid://dvh7ynpvswtv1" path="res://scripts/resources/card.gd" id="1_smh66"]
+[ext_resource type="Texture2D" uid="uid://cu8gwon6ivfk0" path="res://assets/sprites/card_set/clubs/9-Clubs.png" id="2_smh66"]
 
 [resource]
-script = ExtResource("1_k7gps")
-value = 9
+script = ExtResource("1_smh66")
+rank = 9
 texture = ExtResource("2_smh66")
 title = "9 of [color=black]Clubs[/color]"
 description = "Deals [color=red]9 damage[/color] to [color=green]Player[/color]"
-metadata/_custom_type_script = "uid://dvh7ynpvswtv1"

@@ -7,6 +7,8 @@ var _target_value: float
 var _initial_value: float
 var _time_since_last_change: float = 0.0
 
+var _multiplier: int = 1
+
 const _HP_LABEL_TEXT_MASK: String = "{current_value} / {max_value}"
 
 @export var hp_label: Label
@@ -18,7 +20,7 @@ func _process(delta: float) -> void:
 
 	_time_since_last_change += delta
 	if _time_since_last_change >= (duration / abs(_target_value - _initial_value)):
-		value -= 0.5
+		value += 0.5 * _multiplier
 		if fmod(value, 1.0) == 0.0:
 			_update_hp_label(int(value))
 		_time_since_last_change = 0.0
@@ -29,6 +31,10 @@ func _update_hp_label(hp: int) -> void:
 
 
 func set_new_value(new_value: float) -> void:
+	if new_value < value:
+		_multiplier = -1
+	else:
+		_multiplier = 1
 	_target_value = new_value
 	_initial_value = value
 	_update_hp_label(int(value))

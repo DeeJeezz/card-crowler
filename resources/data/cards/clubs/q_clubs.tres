@@ -1,12 +1,11 @@
-[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://dttktgshnomuh"]
+[gd_resource type="Resource" script_class="Card" format=3 uid="uid://dttktgshnomuh"]
 
-[ext_resource type="Script" uid="uid://dvh7ynpvswtv1" path="res://scripts/resources/card_data.gd" id="1_01r3l"]
-[ext_resource type="Texture2D" uid="uid://dorahwm74bcty" path="res://assets/sprites/Card Set/Clubs/Q-Clubs.png" id="2_ak13r"]
+[ext_resource type="Script" uid="uid://dvh7ynpvswtv1" path="res://scripts/resources/card.gd" id="1_pn6ag"]
+[ext_resource type="Texture2D" uid="uid://dorahwm74bcty" path="res://assets/sprites/card_set/clubs/Q-Clubs.png" id="2_kcm63"]
 
 [resource]
-script = ExtResource("1_01r3l")
-value = 12
-texture = ExtResource("2_ak13r")
+script = ExtResource("1_pn6ag")
+rank = 12
+texture = ExtResource("2_kcm63")
 title = "QUEEN of [color=black]Clubs[/color]"
 description = "Deals [color=red]12 damage[/color] to [color=green]Player[/color]"
-metadata/_custom_type_script = "uid://dvh7ynpvswtv1"

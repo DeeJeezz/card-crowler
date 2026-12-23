@@ -1,12 +1,11 @@
-[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://ckwpe82678yfn"]
+[gd_resource type="Resource" script_class="Card" format=3 uid="uid://b50vbe6je5ytj"]
 
-[ext_resource type="Script" uid="uid://dvh7ynpvswtv1" path="res://scripts/resources/card_data.gd" id="1_hu2ro"]
-[ext_resource type="Texture2D" uid="uid://0o315rhlmm2c" path="res://assets/sprites/Card Set/Clubs/8-Clubs.png" id="2_yfovr"]
+[ext_resource type="Script" uid="uid://dvh7ynpvswtv1" path="res://scripts/resources/card.gd" id="1_yfovr"]
+[ext_resource type="Texture2D" uid="uid://0o315rhlmm2c" path="res://assets/sprites/card_set/clubs/8-Clubs.png" id="2_yfovr"]
 
 [resource]
-script = ExtResource("1_hu2ro")
-value = 8
+script = ExtResource("1_yfovr")
+rank = 8
 texture = ExtResource("2_yfovr")
 title = "8 of [color=black]Clubs[/color]"
 description = "Deals [color=red]8 damage[/color] to [color=green]Player[/color]"
-metadata/_custom_type_script = "uid://dvh7ynpvswtv1"

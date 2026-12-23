@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Card" format=3 uid="uid://vkhikpr56kh6"]
+
+[ext_resource type="Script" uid="uid://dvh7ynpvswtv1" path="res://scripts/resources/card.gd" id="1_0q3wf"]
+[ext_resource type="Texture2D" uid="uid://dnr257ylhts5p" path="res://assets/sprites/card_set/hearts/Q-Hearts.png" id="2_xtmxl"]
+
+[resource]
+script = ExtResource("1_0q3wf")
+rank = 12
+suit = 2
+texture = ExtResource("2_xtmxl")
+title = "QUEEN of [color=red]Hearts[/color]"
+description = "Heals [color=green]12 HP[/color] to [color=green]Player[/color]"

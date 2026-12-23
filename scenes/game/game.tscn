@@ -2,45 +2,66 @@
 
 [ext_resource type="Script" uid="uid://7tepo3nwqg3l" path="res://scripts/core/game.gd" id="1_kelw5"]
 [ext_resource type="PackedScene" uid="uid://d26ck4o3vwjmj" path="res://scenes/table/table.tscn" id="1_sul5r"]
-[ext_resource type="Script" uid="uid://dvh7ynpvswtv1" path="res://scripts/resources/card_data.gd" id="2_4j704"]
-[ext_resource type="PackedScene" uid="uid://on2th2dk0n1o" path="res://scenes/hud/hud.tscn" id="2_7h61r"]
-[ext_resource type="Resource" uid="uid://dxv608j0mjjsh" path="res://resources/data/cards/clubs/3_clubs.tres" id="3_kp23o"]
-[ext_resource type="Resource" uid="uid://dp5wiik4xn5f5" path="res://resources/data/cards/clubs/5_clubs.tres" id="4_5jirj"]
-[ext_resource type="Script" uid="uid://d2yqwowyg2r1t" path="res://scripts/core/player.gd" id="5_5i0tg"]
-[ext_resource type="Script" uid="uid://bal8n51y5dg3b" path="res://scripts/core/round.gd" id="5_lfrn8"]
-[ext_resource type="Resource" uid="uid://c5eiax5tmkt4v" path="res://resources/data/cards/clubs/4_clubs.tres" id="5_vaxfo"]
-[ext_resource type="Resource" uid="uid://n4ntjyqqb6u1" path="res://resources/data/cards/clubs/2_clubs.tres" id="6_ftsea"]
-[ext_resource type="Resource" uid="uid://cq66xhlwo6wal" path="res://resources/data/cards/clubs/6_clubs.tres" id="7_kp23o"]
-[ext_resource type="Resource" uid="uid://b0i68er3ghw75" path="res://resources/data/cards/clubs/7_clubs.tres" id="8_3xj4h"]
-[ext_resource type="Resource" uid="uid://ckwpe82678yfn" path="res://resources/data/cards/clubs/8_clubs.tres" id="9_5v6r0"]
-[ext_resource type="Resource" uid="uid://2pi6luyya756" path="res://resources/data/cards/clubs/9_clubs.tres" id="10_uyinl"]
-[ext_resource type="Resource" uid="uid://bgtjb7lwjqfiv" path="res://resources/data/cards/clubs/10_clubs.tres" id="11_10c2w"]
-[ext_resource type="Resource" uid="uid://bca77ort5u2hw" path="res://resources/data/cards/clubs/j_clubs.tres" id="12_pg2xm"]
-[ext_resource type="Resource" uid="uid://dttktgshnomuh" path="res://resources/data/cards/clubs/q_clubs.tres" id="13_10c2w"]
-[ext_resource type="Resource" uid="uid://bs8eyip76uiq3" path="res://resources/data/cards/clubs/k_clubs.tres" id="14_pg2xm"]
-[ext_resource type="Resource" uid="uid://cwhi43wsrrmpe" path="res://resources/data/cards/clubs/a_clubs.tres" id="15_gc57s"]
+[ext_resource type="Script" uid="uid://dvh7ynpvswtv1" path="res://scripts/resources/card.gd" id="2_4j704"]
+[ext_resource type="Resource" uid="uid://dgp7vj0bsnykm" path="res://resources/data/cards/clubs/2_clubs.tres" id="3_jiu3o"]
+[ext_resource type="Resource" uid="uid://dxv608j0mjjsh" path="res://resources/data/cards/clubs/3_clubs.tres" id="4_vbi6r"]
+[ext_resource type="Resource" uid="uid://c5eiax5tmkt4v" path="res://resources/data/cards/clubs/4_clubs.tres" id="5_twah4"]
+[ext_resource type="Resource" uid="uid://dp5wiik4xn5f5" path="res://resources/data/cards/clubs/5_clubs.tres" id="6_qn4tv"]
+[ext_resource type="Resource" uid="uid://cbwv5qjqd0ofs" path="res://resources/data/cards/clubs/6_clubs.tres" id="7_e3lpd"]
+[ext_resource type="Resource" uid="uid://xu5dvfk6vmmh" path="res://resources/data/cards/clubs/7_clubs.tres" id="8_au6n5"]
+[ext_resource type="Resource" uid="uid://b50vbe6je5ytj" path="res://resources/data/cards/clubs/8_clubs.tres" id="9_tcm0m"]
+[ext_resource type="Resource" uid="uid://bhahh5gsvn27y" path="res://resources/data/cards/clubs/9_clubs.tres" id="10_yy23q"]
+[ext_resource type="Resource" uid="uid://lthgxepqc73v" path="res://resources/data/cards/clubs/10_clubs.tres" id="11_0bk81"]
+[ext_resource type="Resource" uid="uid://bca77ort5u2hw" path="res://resources/data/cards/clubs/J_clubs.tres" id="12_q8d8h"]
+[ext_resource type="Resource" uid="uid://dttktgshnomuh" path="res://resources/data/cards/clubs/Q_clubs.tres" id="13_6o42e"]
+[ext_resource type="Resource" uid="uid://bs8eyip76uiq3" path="res://resources/data/cards/clubs/K_clubs.tres" id="14_rnb85"]
+[ext_resource type="Resource" uid="uid://cwhi43wsrrmpe" path="res://resources/data/cards/clubs/A_clubs.tres" id="15_7dxef"]
+[ext_resource type="Resource" uid="uid://cg1jwg220hqrk" path="res://resources/data/cards/diamonds/2_diamonds.tres" id="16_1s0gc"]
+[ext_resource type="Resource" uid="uid://dx621ymckg2k8" path="res://resources/data/cards/diamonds/3_diamonds.tres" id="17_84b8o"]
+[ext_resource type="Resource" uid="uid://dpvyroc4aa653" path="res://resources/data/cards/diamonds/4_diamonds.tres" id="18_g2bdr"]
+[ext_resource type="Resource" uid="uid://glshnbxcd66i" path="res://resources/data/cards/diamonds/5_diamonds.tres" id="19_864w3"]
+[ext_resource type="Resource" uid="uid://c2tn6eq0fcj8" path="res://resources/data/cards/diamonds/6_diamonds.tres" id="20_5dkr6"]
+[ext_resource type="Resource" uid="uid://c5enl3wpbbmx3" path="res://resources/data/cards/diamonds/7_diamonds.tres" id="21_bjk8q"]
+[ext_resource type="Resource" uid="uid://bri1j73btksy1" path="res://resources/data/cards/diamonds/8_diamonds.tres" id="22_bf22m"]
+[ext_resource type="Resource" uid="uid://ecmqpe24ddme" path="res://resources/data/cards/diamonds/9_diamonds.tres" id="23_tcv87"]
+[ext_resource type="Resource" uid="uid://bn33uvrw5m63t" path="res://resources/data/cards/diamonds/10_diamonds.tres" id="24_3f8qr"]
+[ext_resource type="Resource" uid="uid://c1lloxa0rat8y" path="res://resources/data/cards/diamonds/J_diamonds.tres" id="25_gsju6"]
+[ext_resource type="Resource" uid="uid://owjrtoby8wli" path="res://resources/data/cards/diamonds/Q_diamonds.tres" id="26_yegcf"]
+[ext_resource type="Resource" uid="uid://7lu6q61i1gkd" path="res://resources/data/cards/diamonds/K_diamonds.tres" id="27_0lksv"]
+[ext_resource type="Resource" uid="uid://cs27nguffni2y" path="res://resources/data/cards/diamonds/A_diamonds.tres" id="28_hqxe5"]
+[ext_resource type="Resource" uid="uid://b1q7h0ppmnf6a" path="res://resources/data/cards/hearts/2_hearts.tres" id="29_472nx"]
+[ext_resource type="Resource" uid="uid://0rvidjm48dsl" path="res://resources/data/cards/hearts/3_hearts.tres" id="30_84k7a"]
+[ext_resource type="Resource" uid="uid://b2u8dy8b1ugys" path="res://resources/data/cards/hearts/4_hearts.tres" id="31_shuhp"]
+[ext_resource type="Resource" uid="uid://ck33m81gpncjs" path="res://resources/data/cards/hearts/5_hearts.tres" id="32_ev1tq"]
+[ext_resource type="Resource" uid="uid://lqjc3uglvsjd" path="res://resources/data/cards/hearts/6_hearts.tres" id="33_17607"]
+[ext_resource type="Resource" uid="uid://duiklt4rlexvt" path="res://resources/data/cards/hearts/7_hearts.tres" id="34_al1mh"]
+[ext_resource type="Resource" uid="uid://drbptorg5dyu2" path="res://resources/data/cards/hearts/8_hearts.tres" id="35_qtnwx"]
+[ext_resource type="Resource" uid="uid://b74igl21s0nww" path="res://resources/data/cards/hearts/9_hearts.tres" id="36_nnbq1"]
+[ext_resource type="Resource" uid="uid://cth0hgcgttbnm" path="res://resources/data/cards/hearts/10_hearts.tres" id="37_adpcj"]
+[ext_resource type="Resource" uid="uid://bhql54kp7lud7" path="res://resources/data/cards/hearts/J_hearts.tres" id="38_y28t1"]
+[ext_resource type="Resource" uid="uid://vkhikpr56kh6" path="res://resources/data/cards/hearts/Q_hearts.tres" id="39_2e3yn"]
+[ext_resource type="Resource" uid="uid://cm7skeib4tx3v" path="res://resources/data/cards/hearts/K_hearts.tres" id="40_dadqe"]
+[ext_resource type="Resource" uid="uid://dnrf6aymmws5g" path="res://resources/data/cards/hearts/A_hearts.tres" id="41_d3gxu"]
+[ext_resource type="Resource" uid="uid://b5xkxtlir02wu" path="res://resources/data/cards/spades/2_spades.tres" id="42_xj5di"]
+[ext_resource type="Resource" uid="uid://d2af54ty1tbwg" path="res://resources/data/cards/spades/3_spades.tres" id="43_7s1vt"]
+[ext_resource type="Resource" uid="uid://df3df6l2aannj" path="res://resources/data/cards/spades/4_spades.tres" id="44_mhl8n"]
+[ext_resource type="Resource" uid="uid://b07mdnkt876rn" path="res://resources/data/cards/spades/5_spades.tres" id="45_5xmm2"]
+[ext_resource type="Resource" uid="uid://bd8ic3bowtr6e" path="res://resources/data/cards/spades/6_spades.tres" id="46_aggdw"]
+[ext_resource type="Resource" uid="uid://bj04h2uyeaofe" path="res://resources/data/cards/spades/7_spades.tres" id="47_7128n"]
+[ext_resource type="Resource" uid="uid://cwb3l004gahrq" path="res://resources/data/cards/spades/8_spades.tres" id="48_5ei0k"]
+[ext_resource type="Resource" uid="uid://cdh1v5urhxskb" path="res://resources/data/cards/spades/9_spades.tres" id="49_wdcii"]
+[ext_resource type="Resource" uid="uid://u4wgfdeqx0ok" path="res://resources/data/cards/spades/10_spades.tres" id="50_dr31o"]
+[ext_resource type="Resource" uid="uid://vq13q26v1e4h" path="res://resources/data/cards/spades/J_spades.tres" id="51_md0bp"]
+[ext_resource type="Resource" uid="uid://cwsxjq8ffahi3" path="res://resources/data/cards/spades/Q_spades.tres" id="52_3mho2"]
+[ext_resource type="Resource" uid="uid://dgelc5u54d8yu" path="res://resources/data/cards/spades/K_spades.tres" id="53_gu4yt"]
+[ext_resource type="Resource" uid="uid://yvi4aut0xgi6" path="res://resources/data/cards/spades/A_spades.tres" id="54_f0jwi"]
 
-[node name="Game" type="Node" unique_id=2049072325 node_paths=PackedStringArray("round_controller")]
+[node name="Game" type="Node" unique_id=2049072325 node_paths=PackedStringArray("table")]
 script = ExtResource("1_kelw5")
-cards_data = Array[ExtResource("2_4j704")]([ExtResource("6_ftsea"), ExtResource("3_kp23o"), ExtResource("5_vaxfo"), ExtResource("4_5jirj"), ExtResource("7_kp23o"), ExtResource("8_3xj4h"), ExtResource("9_5v6r0"), ExtResource("10_uyinl"), ExtResource("11_10c2w"), ExtResource("12_pg2xm"), ExtResource("13_10c2w"), ExtResource("14_pg2xm"), ExtResource("15_gc57s")])
-round_controller = NodePath("Round")
+table = NodePath("UI/Table")
+card_definitions = Array[ExtResource("2_4j704")]([ExtResource("3_jiu3o"), ExtResource("4_vbi6r"), ExtResource("5_twah4"), ExtResource("6_qn4tv"), ExtResource("7_e3lpd"), ExtResource("8_au6n5"), ExtResource("9_tcm0m"), ExtResource("10_yy23q"), ExtResource("11_0bk81"), ExtResource("12_q8d8h"), ExtResource("13_6o42e"), ExtResource("14_rnb85"), ExtResource("15_7dxef"), ExtResource("16_1s0gc"), ExtResource("17_84b8o"), ExtResource("18_g2bdr"), ExtResource("19_864w3"), ExtResource("20_5dkr6"), ExtResource("21_bjk8q"), ExtResource("22_bf22m"), ExtResource("23_tcv87"), ExtResource("24_3f8qr"), ExtResource("25_gsju6"), ExtResource("26_yegcf"), ExtResource("27_0lksv"), ExtResource("28_hqxe5"), ExtResource("29_472nx"), ExtResource("30_84k7a"), ExtResource("31_shuhp"), ExtResource("32_ev1tq"), ExtResource("33_17607"), ExtResource("34_al1mh"), ExtResource("35_qtnwx"), ExtResource("36_nnbq1"), ExtResource("37_adpcj"), ExtResource("38_y28t1"), ExtResource("39_2e3yn"), ExtResource("40_dadqe"), ExtResource("41_d3gxu"), ExtResource("42_xj5di"), ExtResource("43_7s1vt"), ExtResource("44_mhl8n"), ExtResource("45_5xmm2"), ExtResource("46_aggdw"), ExtResource("47_7128n"), ExtResource("48_5ei0k"), ExtResource("49_wdcii"), ExtResource("50_dr31o"), ExtResource("51_md0bp"), ExtResource("52_3mho2"), ExtResource("53_gu4yt"), ExtResource("54_f0jwi")])
+game_seed = 1
 
-[node name="UI" type="CanvasLayer" parent="." unique_id=1306665116]
+[node name="UI" type="CanvasLayer" parent="." unique_id=971714185]
 
 [node name="Table" parent="UI" unique_id=210038013 instance=ExtResource("1_sul5r")]
-
-[node name="Hud" parent="UI" unique_id=1811959706 instance=ExtResource("2_7h61r")]
-anchors_preset = 12
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_bottom = 0.0
-grow_vertical = 0
-
-[node name="Round" type="Node" parent="." unique_id=1497823342 node_paths=PackedStringArray("table")]
-script = ExtResource("5_lfrn8")
-table = NodePath("../UI/Table")
-metadata/_custom_type_script = "uid://bal8n51y5dg3b"
-
-[node name="Player" type="Node" parent="." unique_id=462239954]
-script = ExtResource("5_5i0tg")
-metadata/_custom_type_script = "uid://d2yqwowyg2r1t"

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Card" format=3 uid="uid://b74igl21s0nww"]
+
+[ext_resource type="Script" uid="uid://dvh7ynpvswtv1" path="res://scripts/resources/card.gd" id="1_prwjd"]
+[ext_resource type="Texture2D" uid="uid://bvj5rwafco2t2" path="res://assets/sprites/card_set/hearts/9-Hearts.png" id="2_miagm"]
+
+[resource]
+script = ExtResource("1_prwjd")
+rank = 9
+suit = 2
+texture = ExtResource("2_miagm")
+title = "9 of [color=red]Hearts[/color]"
+description = "Heals [color=green]9 HP[/color] to [color=green]Player[/color]"

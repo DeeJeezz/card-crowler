@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Card" format=3 uid="uid://cm7skeib4tx3v"]
+
+[ext_resource type="Script" uid="uid://dvh7ynpvswtv1" path="res://scripts/resources/card.gd" id="1_k65uw"]
+[ext_resource type="Texture2D" uid="uid://34tglsr6ihkp" path="res://assets/sprites/card_set/hearts/K-Hearts.png" id="2_lsmn7"]
+
+[resource]
+script = ExtResource("1_k65uw")
+rank = 13
+suit = 2
+texture = ExtResource("2_lsmn7")
+title = "KING of [color=red]Hearts[/color]"
+description = "Heals [color=green]13 HP[/color] to [color=green]Player[/color]"

@@ -1,9 +1,8 @@
 [gd_scene format=3 uid="uid://d26ck4o3vwjmj"]
 
 [ext_resource type="Script" uid="uid://cs5bat3fyje6o" path="res://scenes/table/table.gd" id="1_vd5qv"]
-[ext_resource type="PackedScene" uid="uid://b5qrgakrl241w" path="res://scenes/deck/deck.tscn" id="6_vd5qv"]
 
-[node name="Table" type="Control" unique_id=210038013 node_paths=PackedStringArray("cards_container", "card_deck")]
+[node name="Table" type="Control" unique_id=210038013 node_paths=PackedStringArray("cards_container")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -12,7 +11,6 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_vd5qv")
 cards_container = NodePath("CenterContainer/CardsContainer")
-card_deck = NodePath("Deck")
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=1090848000]
 layout_mode = 1
@@ -26,7 +24,3 @@ grow_vertical = 2
 layout_mode = 2
 theme_override_constants/separation = 8
 alignment = 1
-
-[node name="Deck" parent="." unique_id=1999573894 instance=ExtResource("6_vd5qv")]
-visible = false
-layout_mode = 1

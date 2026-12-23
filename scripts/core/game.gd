@@ -1,33 +1,26 @@
 extends Node
 class_name Game
 
-@export_range(1, 8, 1, "suffix:cards") var table_size: int = 4
-@export var game_seed: int = 0
+@export_category("View")
+@export var table: Table
 
 @export_category("Settings")
-@export var cards_data: Array[CardData]
+@export var card_definitions: Array[Card]
+@export var game_seed: int = 0
 
-@export_category("Nodes")
-@export var round_controller: Round
+var game_session: GameSession = GameSession.new()
 
 
 func _ready() -> void:
-	seed(game_seed)
-
-	# Fill the deck with instantiated cards.
-	EventBus.deck_fill_requested.emit(cards_data)
-	EventBus.new_round_requested.emit(table_size, cards_data)
-
-	_connect_signals()
+	game_session.start_run(card_definitions, game_seed)
+	_render(game_session.get_state())
 
 
-func _connect_signals() -> void:
-	EventBus.card_chosen.connect(_on_card_chosen)
+func _render(current_state: RunState) -> void:
+	for room_card: Card in current_state.room_cards:
+		var card: CardView = table.add_card_to_table(room_card)
+		card.play_requested.connect(_on_card_play_requested)
 
 
-#region Signal processing
-func _on_card_chosen(card: Card) -> void:
-	if card.card_data.suit in [Enums.CardSuit.CLUBS]:
-		EventBus.damage_dealt.emit(card.card_data.value)
-
-#endregion
+func _on_card_play_requested(card: Card) -> void:
+	prints("Play requested for card ", card)

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Card" format=3 uid="uid://bhql54kp7lud7"]
+
+[ext_resource type="Script" uid="uid://dvh7ynpvswtv1" path="res://scripts/resources/card.gd" id="1_lcbxm"]
+[ext_resource type="Texture2D" uid="uid://8j030lljg65d" path="res://assets/sprites/card_set/hearts/J-Hearts.png" id="2_27y6l"]
+
+[resource]
+script = ExtResource("1_lcbxm")
+rank = 11
+suit = 2
+texture = ExtResource("2_27y6l")
+title = "JACK of [color=red]Hearts[/color]"
+description = "Heals [color=green]11 HP[/color] to [color=green]Player[/color]"

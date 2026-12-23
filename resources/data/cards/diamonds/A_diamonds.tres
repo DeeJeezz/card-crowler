@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Card" format=3 uid="uid://cs27nguffni2y"]
+
+[ext_resource type="Script" uid="uid://dvh7ynpvswtv1" path="res://scripts/resources/card.gd" id="1_wtwny"]
+[ext_resource type="Texture2D" uid="uid://cxdwhb6o80ta" path="res://assets/sprites/card_set/diamonds/A-Diamonds.png" id="2_07iu2"]
+
+[resource]
+script = ExtResource("1_wtwny")
+rank = 14
+suit = 1
+texture = ExtResource("2_07iu2")
+title = "ACE of [color=red]Diamonds[/color]"
+description = "Heals [color=green]14 HP[/color] to [color=green]Player[/color]"

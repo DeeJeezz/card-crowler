@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Card" format=3 uid="uid://cwsxjq8ffahi3"]
+
+[ext_resource type="Script" uid="uid://dvh7ynpvswtv1" path="res://scripts/resources/card.gd" id="1_5jbo4"]
+[ext_resource type="Texture2D" uid="uid://bcmri25c5xvt3" path="res://assets/sprites/card_set/spades/Q-Spades.png" id="2_a4y27"]
+
+[resource]
+script = ExtResource("1_5jbo4")
+rank = 12
+suit = 3
+texture = ExtResource("2_a4y27")
+title = "QUEEN of [color=black]Spades[/color]"
+description = "Deals [color=red]12 damage[/color] to [color=green]Player[/color]"

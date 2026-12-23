@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Card" format=3 uid="uid://bd8ic3bowtr6e"]
+
+[ext_resource type="Script" uid="uid://dvh7ynpvswtv1" path="res://scripts/resources/card.gd" id="1_5f6lv"]
+[ext_resource type="Texture2D" uid="uid://byc6muugdrahg" path="res://assets/sprites/card_set/spades/6-Spades.png" id="2_kc53j"]
+
+[resource]
+script = ExtResource("1_5f6lv")
+rank = 6
+suit = 3
+texture = ExtResource("2_kc53j")
+title = "6 of [color=black]Spades[/color]"
+description = "Deals [color=red]6 damage[/color] to [color=green]Player[/color]"
