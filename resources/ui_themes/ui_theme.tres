@@ -7,6 +7,6 @@
 default_font = ExtResource("2_evtqo")
 default_font_size = 16
 RichTextLabel/font_sizes/bold_font_size = 18
-RichTextLabel/font_sizes/normal_font_size = 14
+RichTextLabel/font_sizes/normal_font_size = 13
 RichTextLabel/fonts/bold_font = ExtResource("1_dycjp")
 RichTextLabel/fonts/mono_font = ExtResource("2_evtqo")

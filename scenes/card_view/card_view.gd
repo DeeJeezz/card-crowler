@@ -33,6 +33,7 @@ func _connect_signals() -> void:
 
 ## Processing click on card texture.
 func _on_card_texture_clicked() -> void:
+	# TODO: Add check for double click on card.
 	play_requested.emit(card)
 
 

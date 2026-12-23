@@ -30,9 +30,14 @@ func initialize(cards: Array[Card], seed_value: int) -> void:
 func draw() -> Card:
 	if _cards.is_empty():
 		return null
-	return _cards.pop_back()
+	return _cards.pop_front()
 
 
 ## Returns amount of cards left in the deck.
 func remaining_count() -> int:
 	return _cards.size()
+
+
+## Puts [param cards] at the bottom of the deck.
+func put_on_bottom(cards: Array[Card]) -> void:
+	_cards.append_array(cards)

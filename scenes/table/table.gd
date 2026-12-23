@@ -15,9 +15,7 @@ func add_card_to_table(card: Card) -> CardView:
 	return card_view
 
 
-## Get all the cards on the table.
-func get_cards_on_table() -> Array[Card]:
-	# Another array required for correct typization.
-	var cards: Array[Card] = []
-	cards.assign(cards_container.get_children())
-	return cards
+## Remove all the cards from the table.
+func clear_table() -> void:
+	for child in cards_container.get_children():
+		child.queue_free()
