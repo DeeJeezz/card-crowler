@@ -48,6 +48,8 @@ func _render(current_state: RunState) -> void:
 
 	if current_state.weapon:
 		table.add_weapon(current_state.weapon)
+	else:
+		table.remove_weapon()
 
 
 ## Refreshes UI from current game state. Updates HP, flee button disabled state, etc.
@@ -89,7 +91,7 @@ func _on_state_changed() -> void:
 		_game_over()
 		return
 
-	if current_state.room_cards.size() <= 0:
+	if current_state.room_cards.size() <= 1:
 		game_session.open_next_room()
 		return
 

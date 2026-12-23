@@ -11,10 +11,9 @@ signal state_changed
 ## Draws next room cards.
 func open_next_room() -> void:
 	# Reset state for new room.
-	_state.room_cards.clear()
 	_state.healed_current_room = false
 
-	for i in range(4):
+	for i in range(Constants.TABLE_SIZE - _state.room_cards.size()):
 		var card: Card = deck.draw()
 
 		if card == null:

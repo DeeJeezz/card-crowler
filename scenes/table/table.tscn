@@ -46,3 +46,6 @@ layout_mode = 2
 
 [node name="WeaponHolder" type="Control" parent="VBoxContainer" unique_id=757369998]
 layout_mode = 2
+
+[node name="CardView" parent="VBoxContainer/WeaponHolder" unique_id=1671236078 instance=ExtResource("2_ov72x")]
+layout_mode = 1

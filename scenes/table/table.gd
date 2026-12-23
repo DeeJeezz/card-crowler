@@ -15,6 +15,12 @@ func _create_new_card_from_data(card: Card) -> CardView:
 	return card_view
 
 
+## Remove all children cards from weapon holder.
+func _clear_weapon_holder() -> void:
+	for child in weapon_holder.get_children():
+		child.queue_free()
+
+
 ## Adding new card to table.
 func add_card_to_table(card: Card) -> CardView:
 	var card_view: CardView = _create_new_card_from_data(card)
@@ -22,10 +28,9 @@ func add_card_to_table(card: Card) -> CardView:
 	return card_view
 
 
-## Remove all children cards from weapon holder.
-func _clear_weapon_holder() -> void:
-	for child in weapon_holder.get_children():
-		child.queue_free()
+## Removes Weapon from hand.
+func remove_weapon() -> void:
+	_clear_weapon_holder()
 
 
 ## Place a Weapon card to it's place on the table.
