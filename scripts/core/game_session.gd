@@ -1,7 +1,7 @@
 extends RefCounted
 class_name GameSession
 
-var deck: Deck
+var _deck: Deck
 var _state: RunState
 
 ## Emits when anything in state changes.
@@ -30,10 +30,15 @@ func get_state() -> RunState:
 	return _state
 
 
+## Return amount of cards in the deck.
+func get_remaining_cards_amount() -> int:
+	return _deck.remaining_count()
+
+
 ## Starts run with [param cards] deck and [param game_seed].
 func start_run(cards: Array[Card], game_seed: int) -> void:
-	deck = Deck.new()
-	deck.initialize(cards, game_seed)
+	_deck = Deck.new()
+	_deck.initialize(cards, game_seed)
 
 	_state = RunState.new()
 	_state.hp = 20
@@ -49,7 +54,7 @@ func open_next_room() -> void:
 	_state.healed_current_room = false
 
 	for i in range(Constants.TABLE_SIZE - _state.room_cards.size()):
-		var card: Card = deck.draw()
+		var card: Card = _deck.draw()
 
 		if card == null:
 			break
@@ -75,7 +80,7 @@ func try_flee() -> bool:
 		return false
 
 	# Return current room cards at the bottom of the deck.
-	deck.put_on_bottom(_state.room_cards)
+	_deck.put_on_bottom(_state.room_cards)
 	_state.room_cards.clear()
 	# Mark that player fled room in state.
 	_state.fled_previous_room = true

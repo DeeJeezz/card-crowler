@@ -59,7 +59,7 @@ func _refresh_ui(current_state: RunState) -> void:
 	# Disabling flee button if player fled previous room.
 	hud.flee_button.disabled = not game_session.can_flee()
 	hud.set_hp(current_state.hp)
-	hud.set_remaining_cards_label(game_session.deck.remaining_count(), card_definitions.size())
+	hud.set_remaining_cards_label(game_session.get_remaining_cards_amount(), card_definitions.size())
 
 
 ## Called when the game is over.
