@@ -65,9 +65,12 @@ game_seed = -1
 [node name="Table" parent="UI" unique_id=210038013 instance=ExtResource("1_sul5r")]
 
 [node name="Hud" parent="UI" unique_id=1811959706 instance=ExtResource("48_35t1a")]
+mouse_filter = 2
 
 [node name="GameOverScreen" parent="UI" unique_id=1059968832 instance=ExtResource("49_ye7x0")]
 visible = false
+mouse_filter = 1
 
 [node name="PauseScreen" parent="UI" unique_id=475584224 instance=ExtResource("50_oepbe")]
 visible = false
+mouse_filter = 1
