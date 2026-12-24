@@ -7,6 +7,9 @@ var _state: RunState
 ## Emits when anything in state changes.
 signal state_changed
 
+## Room counter for flee ability restore.
+var _after_fled_room_counter: int = 0
+
 
 ## Called when player should receive damage.
 func _player_receive_damage(damage: int) -> void:
@@ -23,6 +26,15 @@ func _player_receive_heal(heal: int) -> void:
 ## Called when player should receive a weapon.
 func _player_receive_weapon(card: Card) -> void:
 	_state.weapon = card
+
+
+func _try_restore_flee_ability() -> void:
+	if _state.fled_previous_room:
+		if _after_fled_room_counter > 0:
+			_state.fled_previous_room = false
+			_after_fled_room_counter = 0
+		else:
+			_after_fled_room_counter += 1
 
 
 ## Returns current state of the run.
@@ -48,11 +60,13 @@ func start_run(cards: Array[Card], game_seed: int) -> void:
 
 ## Draws next room cards.
 func open_next_room() -> void:
-	# TODO: Add restoring of flee ability after next room.
+	# Flee only available in second room after previous flee.
+	_try_restore_flee_ability()
 
 	# Reset state for new room.
 	_state.healed_current_room = false
 
+	# Draw missing cards. If there is cards on the table - fill table with missing cards.
 	for i in range(Constants.TABLE_SIZE - _state.room_cards.size()):
 		var card: Card = _deck.draw()
 
