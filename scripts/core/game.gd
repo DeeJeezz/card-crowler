@@ -7,6 +7,7 @@ class_name Game
 @export_category("UI")
 @export var hud: HUD
 @export var game_over_screen: GameOverScreen
+@export var pause_screen: PauseScreen
 
 @export_category("Settings")
 @export var card_definitions: Array[Card]
@@ -31,8 +32,14 @@ func _connect_signals() -> void:
 
 	# UI buttons signals.
 	hud.flee_button.pressed.connect(_on_flee_button_pressed)
+	hud.pause_button.pressed.connect(_pause_game)
+	pause_screen.resume_button.pressed.connect(_resume_game)
+	# Restart game UI requests.
 	game_over_screen.restart_button.pressed.connect(_restart_game)
+	pause_screen.restart_button.pressed.connect(_restart_game)
+	# Quit game UI requests.
 	game_over_screen.quit_button.pressed.connect(_quit_game)
+	pause_screen.quit_button.pressed.connect(_quit_game)
 
 
 ## Remove all the cards from the table.
@@ -67,6 +74,14 @@ func _refresh_ui(current_state: RunState) -> void:
 ## Called when the game is over.
 func _game_over() -> void:
 	game_over_screen.fade_in()
+
+
+func _pause_game() -> void:
+	pause_screen.show()
+
+
+func _resume_game() -> void:
+	pause_screen.hide()
 
 
 ## Restarts the game.

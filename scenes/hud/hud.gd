@@ -7,6 +7,7 @@ class_name HUD
 @export_category("Buttons")
 @export var show_deck_button: Button
 @export var flee_button: Button
+@export var pause_button: Button
 
 
 func set_remaining_cards_label(current_cards_amount: int, total_cards_amount: int) -> void:
