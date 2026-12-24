@@ -50,7 +50,9 @@ func _render(current_state: RunState) -> void:
 
 	if current_state.weapon:
 		table.add_weapon(current_state.weapon)
+		table.add_weapon_stack(current_state.weapon_stacked_monsters)
 	else:
+		table.remove_weapon_stack()
 		table.remove_weapon()
 
 
@@ -80,7 +82,7 @@ func _quit_game() -> void:
 #region Signal processing
 ## When player clicked a card.
 func _on_card_play_requested(card: Card) -> void:
-	prints("Play requested for card ", card)
+	#prints("Play requested for card ", card.suit, card.rank)
 	game_session.try_play_card(card)
 
 

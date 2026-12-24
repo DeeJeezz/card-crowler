@@ -21,12 +21,27 @@ func remove_weapon() -> void:
 	weapon_holder.remove_weapon()
 
 
+## Removes all cards from Weapon stack.
+func remove_weapon_stack() -> void:
+	weapon_holder.remove_monsters()
+
+
 ## Place a Weapon card to it's place on the table.
 func add_weapon(card: Card) -> void:
 	remove_weapon()
 	var card_view: CardView = card_scene.instantiate()
 	card_view.setup_card_from_data(card, false)
 	weapon_holder.add_weapon(card_view)
+
+
+## Place cards on top of the weapon.
+func add_weapon_stack(stack: Array[Card]) -> void:
+	weapon_holder.remove_monsters()
+	# TODO: Add separate Weapon parent for precise control of what to add and remove.
+	for card: Card in stack:
+		var card_view: CardView = card_scene.instantiate()
+		card_view.setup_card_from_data(card, false)
+		weapon_holder.add_monster(card_view)
 
 
 ## Remove all the cards from the table.

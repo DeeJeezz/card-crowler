@@ -1,5 +1,6 @@
 extends RefCounted
 class_name GameSession
+## Controller for current game session.
 
 var _deck: Deck
 var _state: RunState
@@ -16,16 +17,63 @@ func _player_receive_damage(damage: int) -> void:
 	_state.hp = max(_state.hp - damage, 0)
 
 
+func _can_use_weapon(monster_card: Card) -> bool:
+	# If there is no monsters on top of the Weapon - player can use it freely.
+	if _state.weapon_stacked_monsters.size() == 0:
+		return true
+	# If there is an monsters on top of the Weapon - get last of them,
+	# check if new monster's rank less than equal last monster's.
+	var last_monster_card: Card = _state.weapon_stacked_monsters.back()
+	return monster_card.rank <= last_monster_card.rank
+
+
+func _add_monster_to_weapon_stack(monster_card: Card) -> void:
+	_state.weapon_stacked_monsters.append(monster_card)
+
+
+## Player tries to attack monster. If player has a Weapon - it's power added to attack.
+func _attack_monster(monster_card: Card) -> void:
+	var total_damage: int = monster_card.rank
+	if _state.weapon and _can_use_weapon(monster_card):
+		prints("Player tried to attack the monster with the weapon, monsters stack=", _state.weapon_stacked_monsters)
+		total_damage -= _state.weapon.rank
+		if _state.weapon_stacked_monsters.size() > 0:
+			print(
+				"Player used a weapon %s to defeat a monster %s (last monster rank is %s), received %s damage"
+				% [_state.weapon.rank, monster_card.rank, _state.weapon_stacked_monsters.back().rank, total_damage]
+			)
+		else:
+			print(
+				"Player used a weapon %s to defeat a monster %s (there is no last monster), received %s damage"
+				% [_state.weapon.rank, monster_card.rank, total_damage]
+			)
+		_add_monster_to_weapon_stack(monster_card)
+	else:
+		if _state.weapon_stacked_monsters.size() > 0:
+			print(
+				"Player has a weapon must defeat a monster %s barehanded because last monster rank is %s, received %s damage"
+				% [monster_card.rank, _state.weapon_stacked_monsters.back().rank, total_damage]
+			)
+		else:
+			print("Player must defeat a monster %s barehanded, received %s damage" % [monster_card.rank, total_damage])
+
+	if total_damage > 0:
+		_player_receive_damage(total_damage)
+
+
 ## Called when player should receive healing.
 func _player_receive_heal(heal: int) -> void:
 	if can_heal():
 		_state.hp = min(_state.hp + heal, Constants.MAX_HP)
 		_state.healed_current_room = true
+		print("Player received a Healing Potion %s" % heal)
 
 
 ## Called when player should receive a weapon.
 func _player_receive_weapon(card: Card) -> void:
 	_state.weapon = card
+	_state.weapon_stacked_monsters.clear()
+	print("Player received a Weapon %s" % card.rank)
 
 
 func _try_restore_flee_ability() -> void:
@@ -112,15 +160,15 @@ func try_play_card(card: Card) -> void:
 	match card.suit:
 		# Monsters.
 		Enums.CardSuit.CLUBS, Enums.CardSuit.SPADES:
-			print_debug("Player tried to play monsters card")
-			_player_receive_damage(card.rank)
+			#print_debug("Player tried to play monsters card")
+			_attack_monster(card)
 		# Weapons.
 		Enums.CardSuit.DIAMONDS:
-			print_debug("Player tried to grab a weapon")
+			#print_debug("Player tried to grab a weapon")
 			_player_receive_weapon(card)
 		# Health potions.
 		Enums.CardSuit.HEARTS:
-			print_debug("Player tried to grab a potion")
+			#print_debug("Player tried to grab a potion")
 			_player_receive_heal(card.rank)
 
 	state_changed.emit()

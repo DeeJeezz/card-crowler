@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cs5bat3fyje6o" path="res://scenes/table/table.gd" id="1_vd5qv"]
 [ext_resource type="PackedScene" uid="uid://dq028alwq1jsn" path="res://scenes/card_view/card_view.tscn" id="2_ov72x"]
-[ext_resource type="Script" uid="uid://pam82tpmqfff" path="res://scenes/table/weapon_holder.gd" id="3_qxbf1"]
+[ext_resource type="PackedScene" uid="uid://ctqqlfcbed88r" path="res://scenes/table/weapon_holder.tscn" id="3_qxbf1"]
 
 [node name="Table" type="Control" unique_id=210038013 node_paths=PackedStringArray("cards_container", "weapon_holder")]
 layout_mode = 3
@@ -13,13 +13,17 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_vd5qv")
 cards_container = NodePath("VBoxContainer/MarginContainer/CardsContainer")
-weapon_holder = NodePath("VBoxContainer/WeaponHolder")
+weapon_holder = NodePath("WeaponHolder")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=493552244]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = -43.0
+offset_right = 3.0
+offset_bottom = -43.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 55
@@ -45,12 +49,16 @@ layout_mode = 2
 [node name="CardView4" parent="VBoxContainer/MarginContainer/CardsContainer" unique_id=1632696223 instance=ExtResource("2_ov72x")]
 layout_mode = 2
 
-[node name="WeaponHolder" type="Control" parent="VBoxContainer" unique_id=757369998]
-layout_mode = 2
-script = ExtResource("3_qxbf1")
-
-[node name="CardView" parent="VBoxContainer/WeaponHolder" unique_id=1671236078 instance=ExtResource("2_ov72x")]
+[node name="WeaponHolder" parent="." unique_id=660467759 instance=ExtResource("3_qxbf1")]
 layout_mode = 1
-offset_left = 536.0
-offset_right = -536.0
-offset_bottom = 168.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -18.0
+offset_top = -47.0
+offset_right = 1182.0
+offset_bottom = -47.0
+grow_horizontal = 2
+grow_vertical = 2

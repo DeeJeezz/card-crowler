@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://ctqqlfcbed88r"]
+
+[ext_resource type="Script" uid="uid://pam82tpmqfff" path="res://scenes/table/weapon_holder.gd" id="1_pma06"]
+[ext_resource type="PackedScene" uid="uid://dq028alwq1jsn" path="res://scenes/card_view/card_view.tscn" id="2_x77cl"]
+
+[node name="WeaponHolder" type="Control" unique_id=660467759 node_paths=PackedStringArray("weapon_card_holder", "monsters_stack_container")]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_pma06")
+weapon_card_holder = NodePath("WeaponCardHolder")
+monsters_stack_container = NodePath("MonstersStack")
+
+[node name="WeaponCardHolder" type="Control" parent="." unique_id=1583843422]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="CardView" parent="WeaponCardHolder" unique_id=107925117 instance=ExtResource("2_x77cl")]
+layout_mode = 1
+
+[node name="MonstersStack" type="VBoxContainer" parent="." unique_id=1240820055]
+layout_mode = 1
+offset_left = -22.0
+offset_top = 54.0
+offset_right = 106.0
+offset_bottom = 584.0
+theme_override_constants/separation = -210
+
+[node name="CardView" parent="MonstersStack" unique_id=2110084838 instance=ExtResource("2_x77cl")]
+layout_mode = 2
+
+[node name="CardView2" parent="MonstersStack" unique_id=1722484751 instance=ExtResource("2_x77cl")]
+layout_mode = 2
+
+[node name="CardView3" parent="MonstersStack" unique_id=527837104 instance=ExtResource("2_x77cl")]
+layout_mode = 2
+
+[node name="CardView4" parent="MonstersStack" unique_id=1203299776 instance=ExtResource("2_x77cl")]
+layout_mode = 2
