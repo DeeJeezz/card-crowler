@@ -17,7 +17,7 @@ shader_parameter/glare_amount = 0.0
 shader_parameter/glare_radius = 0.45
 shader_parameter/glare_color = Color(1, 1, 1, 1)
 shader_parameter/opacity = 0.0
-shader_parameter/outline_color = Color(1, 0.75, 0.1, 1)
+shader_parameter/outline_color = Color(0, 0.8990231, 0.96509594, 1)
 shader_parameter/radius_px = 2
 
 [node name="CardView" type="Control" unique_id=107925117 node_paths=PackedStringArray("card_texture", "description")]
@@ -45,15 +45,14 @@ grow_horizontal = 2
 
 [node name="CardTexture" type="TextureRect" parent="VBoxContainer" unique_id=1616996845]
 material = SubResource("ShaderMaterial_wnn27")
-custom_minimum_size = Vector2(128, 168)
+custom_minimum_size = Vector2(128, 160)
 layout_mode = 2
 offset_transform_enabled = true
 mouse_filter = 0
 texture = ExtResource("3_yi3y7")
-stretch_mode = 5
 script = ExtResource("4_qjgwk")
-max_tilt = 0.0
-tilt_speed = 3.0
+outline_color = Color(0, 0, 0, 1)
+max_tilt = 5.0
 
 [node name="CardDescription" type="Panel" parent="VBoxContainer" unique_id=1292984769 node_paths=PackedStringArray("description_label")]
 custom_minimum_size = Vector2(120, 96)

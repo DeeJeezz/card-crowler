@@ -2,17 +2,17 @@ extends Control
 class_name Table
 
 @export_category("Nodes")
-@export var cards_container: Container
+@export var cards_container: Control
 @export var weapon_holder: WeaponHolder
 
 @onready var card_scene: PackedScene = preload(Constants.CARD_SCENE_PATH)
 
 
 ## Adding new card to table.
-func add_card_to_table(card: Card) -> CardView:
+func add_card_to_table(card_index: int, card: Card) -> CardView:
 	var card_view: CardView = card_scene.instantiate()
 	card_view.setup_card_from_data(card, true)
-	cards_container.add_child(card_view)
+	cards_container.get_child(card_index).add_child(card_view)
 	return card_view
 
 
@@ -47,4 +47,5 @@ func add_weapon_stack(stack: Array[Card]) -> void:
 ## Remove all the cards from the table.
 func clear_table() -> void:
 	for child in cards_container.get_children():
-		child.queue_free()
+		for inner_child in child.get_children():
+			inner_child.queue_free()

@@ -50,10 +50,12 @@ func _clear_table() -> void:
 ## Renders of current room cards on the table.
 func _render(current_state: RunState) -> void:
 	_clear_table()
-
-	for room_card: Card in current_state.room_cards:
-		var card: CardView = table.add_card_to_table(room_card)
-		card.play_requested.connect(_on_card_play_requested)
+	for room_card_index: int in range(current_state.room_cards.size()):
+		var room_card: Card = current_state.room_cards[room_card_index]
+		# Card can be null if it was played in this room.
+		if room_card != null:
+			var card_view: CardView = table.add_card_to_table(room_card_index, room_card)
+			card_view.play_requested.connect(_on_card_play_requested)
 
 	if current_state.weapon:
 		table.add_weapon(current_state.weapon)
@@ -76,10 +78,12 @@ func _game_over() -> void:
 	game_over_screen.fade_in()
 
 
+## Called when player requested to pause the game.
 func _pause_game() -> void:
 	pause_screen.show()
 
 
+## Called when player requested to resume the game.
 func _resume_game() -> void:
 	pause_screen.hide()
 
@@ -110,7 +114,7 @@ func _on_state_changed() -> void:
 		_game_over()
 		return
 
-	if current_state.room_cards.size() <= 1:
+	if current_state.room_cards.count(null) >= Constants.TABLE_SIZE - 1:
 		game_session.open_next_room()
 		return
 

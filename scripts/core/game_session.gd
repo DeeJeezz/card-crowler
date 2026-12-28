@@ -76,6 +76,7 @@ func _player_receive_weapon(card: Card) -> void:
 	print("Player received a Weapon %s" % card.rank)
 
 
+## Flee become ability available 2 room after last use.
 func _try_restore_flee_ability() -> void:
 	if _state.fled_previous_room:
 		if _after_fled_room_counter > 0:
@@ -83,6 +84,15 @@ func _try_restore_flee_ability() -> void:
 			_after_fled_room_counter = 0
 		else:
 			_after_fled_room_counter += 1
+
+
+## Removes card from room cards.
+func _remove_card_from_room(card: Card) -> void:
+	var card_index: int = _state.room_cards.find(card)
+	if card_index == -1:
+		push_error("Something went wrong, card %s - %s not found in room cards" % [card.rank, card.suit])
+		return
+	_state.room_cards[card_index] = null
 
 
 ## Returns current state of the run.
@@ -102,6 +112,9 @@ func start_run(cards: Array[Card], game_seed: int) -> void:
 
 	_state = RunState.new()
 	_state.hp = 20
+	# Fill room cards with empty slots.
+	_state.room_cards.resize(Constants.TABLE_SIZE)
+	_state.room_cards.fill(null)
 
 	open_next_room()
 
@@ -115,13 +128,14 @@ func open_next_room() -> void:
 	_state.healed_current_room = false
 
 	# Draw missing cards. If there is cards on the table - fill table with missing cards.
-	for i in range(Constants.TABLE_SIZE - _state.room_cards.size()):
-		var card: Card = _deck.draw()
+	for i in range(_state.room_cards.size()):
+		if _state.room_cards[i] == null:
+			var card: Card = _deck.draw()
 
-		if card == null:
-			break
+			if card == null:
+				break
 
-		_state.room_cards.append(card)
+			_state.room_cards[i] = card
 	state_changed.emit()
 
 
@@ -143,7 +157,7 @@ func try_flee() -> bool:
 
 	# Return current room cards at the bottom of the deck.
 	_deck.put_on_bottom(_state.room_cards)
-	_state.room_cards.clear()
+	_state.room_cards.fill(null)
 	# Mark that player fled room in state.
 	_state.fled_previous_room = true
 	# Draw next room cards.
@@ -156,7 +170,7 @@ func try_flee() -> bool:
 
 ## Tries to play chosen [param card].
 func try_play_card(card: Card) -> void:
-	_state.room_cards.erase(card)
+	_remove_card_from_room(card)
 	match card.suit:
 		# Monsters.
 		Enums.CardSuit.CLUBS, Enums.CardSuit.SPADES:
