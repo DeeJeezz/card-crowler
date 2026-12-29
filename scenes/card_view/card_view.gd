@@ -8,13 +8,12 @@ class_name CardView
 ## Resource with card definition.
 var card: Card
 
-var _selected: bool = false
-
 ## How far card slides down when chosen.
 const _SLIDE_DOWN_POSITION: Vector2 = Vector2(0.0, 15.0)
 ## How long card slides down when chosen.
 const _SLIDE_DURATION: float = 0.1 # seconds
 
+## Signal emitted with [param played_card] when player clicked card texture.
 signal play_requested(played_card: Card)
 
 
@@ -36,7 +35,6 @@ func _on_card_texture_clicked() -> void:
 
 
 func _mark_as_chosen() -> void:
-	_selected = true
 	card_texture.choose_card()
 
 
