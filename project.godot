@@ -15,10 +15,6 @@ run/main_scene="uid://c6spaolm42jmu"
 config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://icon.svg"
 
-[autoload]
-
-EventBus="*uid://u6jk4cb2eqd4"
-
 [debug]
 
 gdscript/warnings/unused_signal=0
@@ -38,7 +34,6 @@ enabled=PackedStringArray("res://addons/GDQuest_GDScript_formatter/plugin.cfg")
 
 folder_colors={
 "res://assets/": "yellow",
-"res://autoload/": "pink",
 "res://resources/": "purple",
 "res://resources/data/": "purple",
 "res://scenes/": "orange",
