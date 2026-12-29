@@ -8,7 +8,7 @@ class_name Table
 @onready var card_scene: PackedScene = preload(Constants.CARD_SCENE_PATH)
 
 
-## Adding new card to table.
+## Adds a new [param card] to the table at the [param card_index] place.
 func add_card_to_table(card_index: int, card: Card) -> CardView:
 	prints("Rerendered card")
 	var card_view: CardView = card_scene.instantiate()
@@ -30,7 +30,7 @@ func remove_weapon_stack() -> void:
 	weapon_holder.remove_monsters()
 
 
-## Place a Weapon card to it's place on the table.
+## Places a Weapon card in its place on the table.
 func add_weapon(card: Card) -> void:
 	remove_weapon()
 	var card_view: CardView = card_scene.instantiate()
@@ -38,7 +38,7 @@ func add_weapon(card: Card) -> void:
 	weapon_holder.add_weapon(card_view)
 
 
-## Place cards on top of the weapon.
+## Places cards on top of the weapon.
 func add_weapon_stack(stack: Array[Card]) -> void:
 	weapon_holder.remove_monsters()
 	for card: Card in stack:

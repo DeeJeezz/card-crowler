@@ -30,19 +30,19 @@ func _connect_signals() -> void:
 	# Gameplay signals.
 	game_session.state_changed.connect(_on_state_changed)
 
-	# UI buttons signals.
+	# UI button signals.
 	hud.flee_button.pressed.connect(_on_flee_button_pressed)
 	hud.pause_button.pressed.connect(_pause_game)
 	pause_screen.resume_button.pressed.connect(_resume_game)
-	# Restart game UI requests.
+	# UI requests to restart the game.
 	game_over_screen.restart_button.pressed.connect(_restart_game)
 	pause_screen.restart_button.pressed.connect(_restart_game)
-	# Quit game UI requests.
+	# UI requests to quit the game.
 	game_over_screen.quit_button.pressed.connect(_quit_game)
 	pause_screen.quit_button.pressed.connect(_quit_game)
 
 
-## Renders of current room cards on the table.
+## Renders the current room cards on the table.
 func _render(current_state: RunState) -> void:
 	if current_state.weapon:
 		table.add_weapon(current_state.weapon)
@@ -67,15 +67,12 @@ func _render(current_state: RunState) -> void:
 		card_view.play_requested.connect(_on_card_play_requested)
 
 
-## Refreshes UI from current game state. Updates HP, flee button disabled state, etc.
+## Refreshes the UI from the current game state: updates HP, flee button state, etc.
 func _refresh_ui(current_state: RunState) -> void:
 	# Disabling flee button if player fled previous room.
 	hud.flee_button.disabled = not game_session.can_flee()
 	hud.set_hp(current_state.hp)
-	hud.set_remaining_cards_label(
-		game_session.get_remaining_cards_amount(),
-		card_definitions.size(),
-	)
+	hud.set_remaining_cards_label(game_session.get_remaining_cards_amount(), card_definitions.size())
 
 
 ## Called when the game is over.
@@ -83,12 +80,12 @@ func _game_over() -> void:
 	game_over_screen.fade_in()
 
 
-## Called when player requested to pause the game.
+## Called when the player requests to pause the game.
 func _pause_game() -> void:
 	pause_screen.show()
 
 
-## Called when player requested to resume the game.
+## Called when the player requests to resume the game.
 func _resume_game() -> void:
 	pause_screen.hide()
 
@@ -98,19 +95,18 @@ func _restart_game() -> void:
 	get_tree().reload_current_scene()
 
 
-## Quit game.
+## Quits the game.
 func _quit_game() -> void:
 	get_tree().quit()
 
 
 #region Signal processing
-## When player clicked a card.
+## When the player clicks a card.
 func _on_card_play_requested(card: Card) -> void:
-	#prints("Play requested for card ", card.suit, card.rank)
 	game_session.try_play_card(card)
 
 
-## When state changed, e.g. rerenders room, refreshes UI, checks if player alive.
+## When the state changes (e.g. re-renders the room, refreshes the UI, checks whether the player is alive).
 func _on_state_changed() -> void:
 	var current_state: RunState = game_session.get_state()
 	_refresh_ui(current_state)

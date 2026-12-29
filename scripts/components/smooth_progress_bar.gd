@@ -27,7 +27,7 @@ func _process(delta: float) -> void:
 		if fmod(value, 1.0) == 0.0:
 			_update_hp_label(int(value))
 		_time_since_last_change = 0.0
-		# Notify listeners that progress bar value reached the target value.
+		# Notify listeners that the progress bar value has reached the target value.
 		if value == _target_value:
 			value_reached_target.emit()
 

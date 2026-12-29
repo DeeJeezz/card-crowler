@@ -2,7 +2,7 @@ extends Control
 class_name CardView
 
 @export_category("Nodes")
-## TextureRect for drawing card's texture.
+## TextureRect for drawing the card's texture.
 @export var card_texture: CardViewTexture
 
 ## Resource with card definition.
@@ -22,12 +22,12 @@ func _ready() -> void:
 
 
 #region Signals processing
-## Connect all the signals to processors.
+## Connects all signals to their handlers.
 func _connect_signals() -> void:
 	card_texture.clicked.connect(_on_card_texture_clicked)
 
 
-## Processing click on card texture.
+## Handles clicks on the card texture.
 func _on_card_texture_clicked() -> void:
 	play_requested.emit(card)
 	_mark_as_chosen()
@@ -38,7 +38,7 @@ func _mark_as_chosen() -> void:
 	card_texture.choose_card()
 
 
-## Set card's properties from resource file.
+## Sets the card's properties from the resource file.
 func setup_card_from_data(new_card: Card) -> void:
 	card = new_card
 	card_texture.set_card_texture(card.texture)

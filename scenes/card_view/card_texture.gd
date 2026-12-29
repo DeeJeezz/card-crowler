@@ -37,7 +37,7 @@ func _connect_signals() -> void:
 
 
 #region Signals processing
-## Process user clicks on card.
+## Handles user clicks on the card.
 func _on_gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		if event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
@@ -45,14 +45,14 @@ func _on_gui_input(event: InputEvent) -> void:
 			return
 
 
-## Process mouse over the card.
+## Handles the mouse hovering over the card.
 func _hover() -> void:
 	_hovered = true
 	_scale_up()
 	_show_outline()
 
 
-## Process mouse leaves the card.
+## Handles the mouse leaving the card.
 func _unhover() -> void:
 	_hovered = false
 	_scale_down()
@@ -104,23 +104,13 @@ func _scale_down() -> void:
 func _show_outline() -> void:
 	var tween: Tween = create_tween()
 	var current_opacity: float = _get_outline_opacity()
-	tween.tween_method(
-		_set_outline_opacity,
-		current_opacity,
-		_OUTLINE_MAX_OPACITY,
-		_OUTLINE_FADE_DURATION,
-	)
+	tween.tween_method(_set_outline_opacity, current_opacity, _OUTLINE_MAX_OPACITY, _OUTLINE_FADE_DURATION)
 
 
 func _hide_outline() -> void:
 	var tween: Tween = create_tween()
 	var current_opacity: float = _get_outline_opacity()
-	tween.tween_method(
-		_set_outline_opacity,
-		current_opacity,
-		_OUTLINE_MIN_OPACITY,
-		_OUTLINE_FADE_DURATION,
-	)
+	tween.tween_method(_set_outline_opacity, current_opacity, _OUTLINE_MIN_OPACITY, _OUTLINE_FADE_DURATION)
 
 
 func set_card_texture(new_texture: Texture2D) -> void:

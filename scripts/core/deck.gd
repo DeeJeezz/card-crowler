@@ -3,7 +3,7 @@ class_name Deck
 
 ## Array of current deck cards.
 var _cards: Array[Card] = []
-## Custom randomizer for more convenient customization.
+## Custom random number generator for easier customization.
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
 
@@ -16,7 +16,7 @@ func _shuffle() -> void:
 		_cards[j] = temporary
 
 
-## Setup deck with new [param cards] and [param seed_value] and shuffles it.
+## Sets up the deck with the given [param cards] and [param seed_value] and shuffles it.
 func initialize(cards: Array[Card], seed_value: int) -> void:
 	# Copy cards to current deck.
 	_cards.assign(cards)
@@ -26,14 +26,14 @@ func initialize(cards: Array[Card], seed_value: int) -> void:
 	_shuffle()
 
 
-## Draws card [Card] if there is cards in deck, else returns [code]null[/code].
+## Draws a [Card] if there are cards in the deck, otherwise returns [code]null[/code].
 func draw() -> Card:
 	if _cards.is_empty():
 		return null
 	return _cards.pop_front()
 
 
-## Returns amount of cards left in the deck.
+## Returns the number of cards left in the deck.
 func remaining_count() -> int:
 	return _cards.size()
 

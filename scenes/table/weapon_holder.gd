@@ -1,6 +1,6 @@
 extends Control
 class_name WeaponHolder
-## Class for handling Monster cards stacking on Weapon card.
+## Class that handles Monster cards stacked on a Weapon card.
 
 @export var weapon_card_holder: Control
 @export var monsters_stack_container: Container
@@ -18,7 +18,7 @@ func add_weapon(card_view: CardView) -> void:
 	weapon_card_holder.add_child(card_view)
 
 
-## Remove all the Monsters from stack.
+## Removes all Monsters from the stack.
 func remove_monsters() -> void:
 	for child in monsters_stack_container.get_children():
 		child.queue_free()
