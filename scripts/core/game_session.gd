@@ -35,12 +35,20 @@ func _add_monster_to_weapon_stack(monster_card: Card) -> void:
 func _attack_monster(monster_card: Card) -> void:
 	var total_damage: int = monster_card.rank
 	if _state.weapon and _can_use_weapon(monster_card):
-		prints("Player tried to attack the monster with the weapon, monsters stack=", _state.weapon_stacked_monsters)
+		prints(
+			"Player tried to attack the monster with the weapon, monsters stack=",
+			_state.weapon_stacked_monsters,
+		)
 		total_damage -= _state.weapon.rank
 		if _state.weapon_stacked_monsters.size() > 0:
 			print(
 				"Player used a weapon %s to defeat a monster %s (last monster rank is %s), received %s damage"
-				% [_state.weapon.rank, monster_card.rank, _state.weapon_stacked_monsters.back().rank, total_damage]
+				% [
+					_state.weapon.rank,
+					monster_card.rank,
+					_state.weapon_stacked_monsters.back().rank,
+					total_damage,
+				]
 			)
 		else:
 			print(
@@ -55,7 +63,10 @@ func _attack_monster(monster_card: Card) -> void:
 				% [monster_card.rank, _state.weapon_stacked_monsters.back().rank, total_damage]
 			)
 		else:
-			print("Player must defeat a monster %s barehanded, received %s damage" % [monster_card.rank, total_damage])
+			print(
+				"Player must defeat a monster %s barehanded, received %s damage"
+				% [monster_card.rank, total_damage]
+			)
 
 	if total_damage > 0:
 		_player_receive_damage(total_damage)
@@ -85,14 +96,9 @@ func _try_restore_flee_ability() -> void:
 		else:
 			_after_fled_room_counter += 1
 
-
 ## Removes card from room cards.
-func _remove_card_from_room(card: Card) -> void:
-	var card_index: int = _state.room_cards.find(card)
-	if card_index == -1:
-		push_error("Something went wrong, card %s - %s not found in room cards" % [card.rank, card.suit])
-		return
-	_state.room_cards[card_index] = null
+#func _remove_card_from_room(card: Card) -> void:
+#	_state.room_cards.erase(card)
 
 
 ## Returns current state of the run.
@@ -112,7 +118,7 @@ func start_run(cards: Array[Card], game_seed: int) -> void:
 
 	_state = RunState.new()
 	_state.hp = 20
-	# Fill room cards with empty slots.
+
 	_state.room_cards.resize(Constants.TABLE_SIZE)
 	_state.room_cards.fill(null)
 
@@ -121,6 +127,15 @@ func start_run(cards: Array[Card], game_seed: int) -> void:
 
 ## Draws next room cards.
 func open_next_room() -> void:
+	# Erase all played cards on new room.
+	for room_card_index: int in range(_state.room_cards.size()):
+		var room_card: Card = _state.room_cards[room_card_index]
+		if room_card == null:
+			continue
+		if _state.played_card_ids.has(room_card.id):
+			_state.room_cards[room_card_index] = null
+	_state.played_card_ids = []
+
 	# Flee only available in second room after previous flee.
 	_try_restore_flee_ability()
 
@@ -156,7 +171,13 @@ func try_flee() -> bool:
 		return false
 
 	# Return current room cards at the bottom of the deck.
+	# Clear the room cards from played cards.
+	for room_card: Card in _state.room_cards:
+		if _state.played_card_ids.has(room_card.id):
+			_state.room_cards.erase(room_card)
+	# Append remaining cards to the end of the deck.
 	_deck.put_on_bottom(_state.room_cards)
+	_state.room_cards.resize(Constants.TABLE_SIZE)
 	_state.room_cards.fill(null)
 	# Mark that player fled room in state.
 	_state.fled_previous_room = true
@@ -170,7 +191,9 @@ func try_flee() -> bool:
 
 ## Tries to play chosen [param card].
 func try_play_card(card: Card) -> void:
-	_remove_card_from_room(card)
+	if _state.played_card_ids.has(card.id):
+		return
+
 	match card.suit:
 		# Monsters.
 		Enums.CardSuit.CLUBS, Enums.CardSuit.SPADES:
@@ -185,6 +208,7 @@ func try_play_card(card: Card) -> void:
 			#print_debug("Player tried to grab a potion")
 			_player_receive_heal(card.rank)
 
+	_state.played_card_ids.append(card.id)
 	state_changed.emit()
 
 

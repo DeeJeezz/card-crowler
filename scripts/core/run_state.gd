@@ -8,6 +8,7 @@ class_name RunState
 var hp: int
 ## Current room's cards.
 var room_cards: Array[Card] = []
+var played_card_ids: Array[int] = []
 ## If player fled from previous room.
 var fled_previous_room: bool = false
 ## If player healed in current room.

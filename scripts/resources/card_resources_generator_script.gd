@@ -22,7 +22,9 @@ func _run() -> void:
 			var resource_path: String = RESOURCES_FOLDER.path_join(
 				suit
 				.to_lower()
-				.path_join(RESOURCE_FILE_PATH_MASK.format({ "rank": rank_name, "suit": suit.to_lower() }))
+				.path_join(
+					RESOURCE_FILE_PATH_MASK.format({ "rank": rank_name, "suit": suit.to_lower() })
+				)
 			)
 			if FileAccess.file_exists(resource_path):
 				push_warning("Card already exists: %s" % resource_path)
@@ -35,7 +37,9 @@ func _run() -> void:
 			var sprite_name: String = SPRITE_FILE_PATH_MASK.format(
 				{ "rank": rank_name, "suit": suit.to_lower().capitalize() }
 			)
-			var card_texture: Texture2D = load(SPRITES_FOLDER.path_join(suit.to_lower().path_join(sprite_name))) as Texture2D
+			var card_texture: Texture2D = load(
+				SPRITES_FOLDER.path_join(suit.to_lower().path_join(sprite_name))
+			) as Texture2D
 			if card_texture == null:
 				push_error("Failed to load texture: %s" % sprite_name)
 				return

@@ -10,8 +10,12 @@ class_name Table
 
 ## Adding new card to table.
 func add_card_to_table(card_index: int, card: Card) -> CardView:
+	prints("Rerendered card")
 	var card_view: CardView = card_scene.instantiate()
 	card_view.setup_card_from_data(card)
+
+	for child in cards_container.get_child(card_index).get_children():
+		child.queue_free()
 	cards_container.get_child(card_index).add_child(card_view)
 	return card_view
 
@@ -37,15 +41,7 @@ func add_weapon(card: Card) -> void:
 ## Place cards on top of the weapon.
 func add_weapon_stack(stack: Array[Card]) -> void:
 	weapon_holder.remove_monsters()
-	# TODO: Add separate Weapon parent for precise control of what to add and remove.
 	for card: Card in stack:
 		var card_view: CardView = card_scene.instantiate()
 		card_view.setup_card_from_data(card)
 		weapon_holder.add_monster(card_view)
-
-
-## Remove all the cards from the table.
-func clear_table() -> void:
-	for child in cards_container.get_children():
-		for inner_child in child.get_children():
-			inner_child.queue_free()

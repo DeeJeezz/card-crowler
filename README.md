@@ -63,4 +63,4 @@ If you have made your way through the entire dungeon, your score is your positiv
 
 # TODO:
 	
-* Add dynamic Card resource building, there is no need to have a prebuilt copies.
+* Rebuild card rendering, do not rerender cards, use cards from the table. Else there is a constant update of table, so cards cannot play animations, draw correct shaders etc.

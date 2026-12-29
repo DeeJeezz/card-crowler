@@ -21,8 +21,6 @@ var _hovered: bool = false
 var _current_tilt: Vector2 = Vector2.ZERO
 var _always_show_outline: bool = false
 
-signal hovered
-signal unhovered
 signal clicked
 
 
@@ -52,7 +50,6 @@ func _hover() -> void:
 	_hovered = true
 	_scale_up()
 	_show_outline()
-	hovered.emit()
 
 
 ## Process mouse leaves the card.
@@ -61,7 +58,6 @@ func _unhover() -> void:
 	_scale_down()
 	if not _always_show_outline:
 		_hide_outline()
-	unhovered.emit()
 
 #endregion
 
@@ -108,13 +104,23 @@ func _scale_down() -> void:
 func _show_outline() -> void:
 	var tween: Tween = create_tween()
 	var current_opacity: float = _get_outline_opacity()
-	tween.tween_method(_set_outline_opacity, current_opacity, _OUTLINE_MAX_OPACITY, _OUTLINE_FADE_DURATION)
+	tween.tween_method(
+		_set_outline_opacity,
+		current_opacity,
+		_OUTLINE_MAX_OPACITY,
+		_OUTLINE_FADE_DURATION,
+	)
 
 
 func _hide_outline() -> void:
 	var tween: Tween = create_tween()
 	var current_opacity: float = _get_outline_opacity()
-	tween.tween_method(_set_outline_opacity, current_opacity, _OUTLINE_MIN_OPACITY, _OUTLINE_FADE_DURATION)
+	tween.tween_method(
+		_set_outline_opacity,
+		current_opacity,
+		_OUTLINE_MIN_OPACITY,
+		_OUTLINE_FADE_DURATION,
+	)
 
 
 func set_card_texture(new_texture: Texture2D) -> void:

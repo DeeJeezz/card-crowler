@@ -40,4 +40,6 @@ func remaining_count() -> int:
 
 ## Puts [param cards] at the bottom of the deck.
 func put_on_bottom(cards: Array[Card]) -> void:
-	_cards.append_array(cards)
+	for card: Card in cards:
+		if card != null:
+			_cards.append(card)

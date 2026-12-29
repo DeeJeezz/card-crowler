@@ -42,21 +42,8 @@ func _connect_signals() -> void:
 	pause_screen.quit_button.pressed.connect(_quit_game)
 
 
-## Remove all the cards from the table.
-func _clear_table() -> void:
-	table.clear_table()
-
-
 ## Renders of current room cards on the table.
 func _render(current_state: RunState) -> void:
-	_clear_table()
-	for room_card_index: int in range(current_state.room_cards.size()):
-		var room_card: Card = current_state.room_cards[room_card_index]
-		# Card can be null if it was played in this room.
-		if room_card != null:
-			var card_view: CardView = table.add_card_to_table(room_card_index, room_card)
-			card_view.play_requested.connect(_on_card_play_requested)
-
 	if current_state.weapon:
 		table.add_weapon(current_state.weapon)
 		table.add_weapon_stack(current_state.weapon_stacked_monsters)
@@ -64,13 +51,31 @@ func _render(current_state: RunState) -> void:
 		table.remove_weapon_stack()
 		table.remove_weapon()
 
+	for room_card_index: int in range(current_state.room_cards.size()):
+		var room_card: Card = current_state.room_cards[room_card_index]
+		if room_card == null:
+			continue
+
+		if current_state.played_card_ids.has(room_card.id):
+			continue
+
+		if room_card == current_state.weapon:
+			current_state.room_cards[room_card_index] = null
+			continue
+
+		var card_view: CardView = table.add_card_to_table(room_card_index, room_card)
+		card_view.play_requested.connect(_on_card_play_requested)
+
 
 ## Refreshes UI from current game state. Updates HP, flee button disabled state, etc.
 func _refresh_ui(current_state: RunState) -> void:
 	# Disabling flee button if player fled previous room.
 	hud.flee_button.disabled = not game_session.can_flee()
 	hud.set_hp(current_state.hp)
-	hud.set_remaining_cards_label(game_session.get_remaining_cards_amount(), card_definitions.size())
+	hud.set_remaining_cards_label(
+		game_session.get_remaining_cards_amount(),
+		card_definitions.size(),
+	)
 
 
 ## Called when the game is over.
@@ -114,7 +119,7 @@ func _on_state_changed() -> void:
 		_game_over()
 		return
 
-	if current_state.room_cards.count(null) >= Constants.TABLE_SIZE - 1:
+	if current_state.played_card_ids.size() == Constants.TABLE_SIZE - 1:
 		game_session.open_next_room()
 		return
 

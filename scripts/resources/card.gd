@@ -16,3 +16,7 @@ class_name Card
 @export_multiline var description: String:
 	get:
 		return Enums.SUIT_CARD_DESCRIPTION_MAP[suit].format({ "rank": rank })
+
+@export var id: int:
+	get:
+		return int(str(rank) + str(suit))

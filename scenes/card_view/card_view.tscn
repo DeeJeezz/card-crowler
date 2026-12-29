@@ -48,5 +48,4 @@ offset_transform_enabled = true
 mouse_filter = 0
 texture = ExtResource("3_yi3y7")
 script = ExtResource("4_qjgwk")
-outline_color = Color(0, 0, 0, 1)
 max_tilt = 5.0
